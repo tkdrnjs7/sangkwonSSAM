@@ -6,6 +6,11 @@
 @media(max-width:610px){.brand{font-size:19px}nav button{font-size:14px}.btn,select{font-size:14px;padding:9px 11px}.hero{padding:20px 15px 15px;margin:14px 0;border-radius:20px}.scene svg{height:135px;right:-44px;bottom:auto;top:0}.scene{mask-image:linear-gradient(black 47%,transparent 69%)}h1{font-size:30px;margin:5px 0 22px}.tag,.random{font-size:13px}.search{width:100%}.search input{font-size:15px;padding:0 7px}.search button.primary{padding:10px 14px}.topics{margin:12px 0 18px;display:grid;grid-template-columns:repeat(3,1fr)}.pill{font-size:13px;padding:7px 1px}.pill span{font-size:14px}.cardfoot{font-size:19px;padding:10px 10px 4px;flex-wrap:wrap;gap:3px}.desc{font-size:14px;padding:2px 10px 14px}.chip{font-size:11px;padding:3px 5px}.star{top:5px;right:5px;width:29px;height:29px}.star svg{width:19px}.card{border-radius:14px}.art{aspect-ratio:1.5}.panel,dialog{padding:15px}.panel{margin-top:14px}h2{font-size:20px}.tile{font-size:18px}.question{font-size:22px}.row{flex-wrap:wrap}.box{padding:13px}}
 @media(max-width:390px){.scene svg{height:111px;right:-43px}h1{font-size:26px}.pill{font-size:12px}}
 @media print{body>*:not(#paper),dialog,dialog::backdrop{display:none!important}body{background:white;color:black}#paper:not([hidden]){display:block!important}.sheet{break-after:page}.sheet:last-child{break-after:auto}.line{height:13mm;border-bottom:1px solid #999}.item{break-inside:avoid;margin-top:8mm}.item p{margin:3mm 0}.sheet h2{border-bottom:2px solid;padding-bottom:4mm}@page{size:A4;margin:16mm}}
+.art{background:#fffbf2;aspect-ratio:1.7;display:flex;align-items:center;justify-content:center}
+.picture{display:block;position:relative;height:96%;aspect-ratio:1;overflow:hidden;isolation:isolate}
+.art .picture img{position:absolute;width:500%;height:400%;max-width:none;max-height:none;object-fit:fill}
+dialog .art,.panel .art{aspect-ratio:1.65}
+@media(max-width:610px){.art{aspect-ratio:1.25}.picture{height:92%}}
 </style>
 <header><div class="wrap bar"><button class="brand" onclick="go(0)"><svg width="41" height="41" viewBox="0 0 44 44"><path fill="#0a805e" d="M2 14Q12 12 21 20V41Q12 34 2 36M42 14Q32 12 23 20V41Q32 34 42 36"/><path fill="#8ac444" d="M22 17Q20 3 35 3Q35 15 22 17"/><path fill="#ffc545" d="M20 16Q7 16 8 5Q20 5 20 16"/></svg>우리말 보물창고</button><nav id="nav"></nav><button class="btn" id="classBtn" onclick="school()"></button></div></header>
 <main class="wrap" id="main"></main><footer>상권쌤 × 두클래스</footer><dialog id="pop"></dialog><div id="notice" role="status"></div><div id="paper" hidden></div>
@@ -27,53 +32,12 @@ ${many(21,i=>flower(38+i*32,237+i*13%47,.45+i%3*.18,i%2?'#fff':'#ffdf54'))}
 ${path('M237 67q9 -5 15 5q2 -11 13 -12M275 44q7 -2 11 4q3 -8 11 -8','none','#418e83',3)}
 ${group(254,156,.85,'<path d="M0 0V83" stroke="#93532a" stroke-width="9"/><path d="M-38 -4H32L46 11L32 26H-38Z" fill="#c37b3b"/><path d="M-23 11H25L16 4M25 11L16 19" fill="none" stroke="#fff4c7" stroke-width="4"/>')}
 </g></svg></div>`
-const backgrounds=['#77cdfb','#ffdf99','#83d6f8','#32386c','#162a57','#84cbe7','#91b8d3','#98c4ec','#c1ebf1','#cad9dc','#88c7ad','#b8d7ef']
-const grass=path('M0 120Q70 64 183 109T320 95V160H0','#9ad566')+path('M0 142Q123 149 320 106V160H0','#54ac69')
-const sparkle=(x,y,r)=>group(x,y,r,path('M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16','#ffeb8d'))
-const sky=[
-cloud(12,56,.8)+cloud(200,86,1.16)+path('M103 62q11 -2 18 8q4 -12 17 -13M142 39q9 -2 14 6q4 -10 15 -10','none','#306284')+grass+tree(48,115,.54,'#21916d')+tree(79,124,.35,'#21916d'),
-cloud(36,47,.55)+path('M0 73Q88 47 320 78V160H0','#ac6439')+path('M0 69Q88 43 320 74V99Q130 65 0 94Z','#dc9349')+path('M0 69Q88 43 320 74','none','#7eba47',12)+many(23,i=>circle(13+i*53%300,105+i*19%53,2+i%5,'#854529'))+path('M147 65Q150 29 119 29Q116 52 148 50Q151 12 181 17Q181 46 149 46','#278655'),
-many(12,i=>`<g transform="translate(160 74) rotate(${i*30})">${path('M0 -53V-63','none','#ffb427',6)}</g>`)+circle(160,74,43,'#ffcb3f')+cloud(3,129,1)+cloud(223,109,.91),
-circle(156,74,54,'#fff3bb')+circle(179,55,49,'#32386c')+sparkle(80,45,.6)+sparkle(224,87,.75)+path('M0 160L66 98L129 146L231 115L320 150V160','#1f244a'),
-many(26,i=>circle(12+i*53%298,10+i*41%143,1+i%3,'#fff9eb'))+sparkle(89,60,.85)+sparkle(242,96,1.1)+path('M160 23L177 59L217 65L188 94L195 134L160 115L125 134L132 94L103 65L143 59Z','#ffdc62'),
-cloud(7,138,.9)+cloud(185,56,.7)+cloud(99,111,1.36),
-many(22,i=>group(16+i*51%307,65+i*21%91,1,path('M0 0l-5 11','none','#4282ad',4)))+cloud(23,66,1.35)+cloud(131,70,1.6),
-path('M0 110Q80 139 174 112T320 124V160H0','#e8f6ff')+tree(90,136,1.12,'#32877b')+tree(205,121,.8,'#32877b')+many(48,i=>circle(i*47%317,i*17%151,2+i%3,'white')),
-grass+path('M34 56H181a17 17 0 1 0 -17 -17M117 76H270M70 92H180q31 2 16 23','none','white',7)+path('M82 47Q50 46 58 22Q80 22 82 47M213 90Q245 85 238 104Q222 112 213 90','#60ae57'),
-many(6,i=>tree(i*56,148,1+i%3*.26,'#83a4a4'))+many(5,i=>path(`M${i*43%89} ${68+i*19}h240`,'none','#ffffffaa',13)),
-path('M50 125Q83 12 272 38Q223 153 50 125','#58a543')+path('M56 122L244 49','none','#c2df69',5)+circle(155,84,25,'#bdeffa')+circle(145,75,7,'white'),
-many(9,i=>group(30+i*34,20+i*23%85,.4+i%3*.22,many(6,j=>`<g transform="rotate(${60*j})">${path('M0 0V30M-8 16L0 22L8 16','none','white',4)}</g>`)))]
-const glyphs=['🌤️','🌿','🐿️','👋','🏡','🍚','👟','💛','🎵','🪁'],palette=['#d8f1ff','#e5f4d3','#ffeacb','#fce0d9','#ffefd3','#ffe3c7','#dfeafc','#ffdfeb','#e8e2ff','#dff4e9']
-const icons='🧊 💧 🔥 🪨 🪴 🏖️ 🌊 🏞️ 🏞️ 🏞️ 💦 💧 🪨 🌾 🌾 🌾 ⛰️ ⛰️ 🏞️ 🌲 🌳 🌲 🛤️ ⛰️ ⛰️ 🌇 🌈 🌊 🌊 ☀️ 🌳 🌱 🌸 🍃 🌿 🌱 🌳 🍎 🌰 🌱 🌸 🍂 🌲 🌲 🌲 🌼 🌼 🌹 🌻 🌺 🌾 🌷 🌾 🌾 🌳 🌿 🌰 🌰 🟤 🍑 🍓 🍉 🍈 🥒 🍆 🌱 🌱 🧄 🫘 🫘 🌾 🌾 🐕 🐶 🐈 🐄 🐮 🐎 🐴 🐖 🐷 🐓 🐥 🦆 🐇 🐿️ 🐾 🦔 🐾 🦊 🐻 🐗 🦌 🐦 🐦‍⬛ 🐦 🐦 🪶 🦉 🦉 🪶 🐸 💦 🐾 🐟 🐟 🐟 🦋 🐝 🐜 🪰 🦟 🦗 🪶'.split(' ')
-function art(x,photo=false){
-let n=x.id-1,k=Math.floor(n/42),f=backgrounds[n]||palette[k]
-return `<div class="art" style="background:${f}">${sky[n]?`<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sky[n]}</svg>`:`<span style="font-size:clamp(48px,5vw,82px)" aria-hidden="true">${icons[n-12]||glyphs[k]}</span>`}${photo&&photos[x.id]?`<img src="${photos[x.id]}" alt="낱말 사진" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>`}
-
-const moreIcons=[
-'🧑 🧒 👶 🧑‍🦱 👨 👩 👨‍👧 👩‍👦 👦 👧 🧑 👩 👨 👩‍🦱 👴 👵 🧑 🙂 👁️ 👃 👂 👄 👅 🦷 🧔 🧣 🎒 💪 ✋ ⌚ 🖐️ 🤚 ☝️ 💓 🤰 🎒 🧍 🦵 🦵 🦶 🧦 🦶',
-'🏡 🛏️ 🏡 🌷 🚪 🪟 🏠 🧱 🪵 🍳 🔥 🔥 🏺 🍲 🍲 🥣 🥣 🥄 🥢 🔪 ✂️ 🪡 🧵 🪮 🪞 🧹 🧹 🎁 🛏️ 🛌 🧺 👚 👗 👖 👘 🧦 👟 👕 🎁 📦 🧳 🏠',
-'🍚 🌾 🌾 🌾 🫘 🫘 🌱 🍯 🍬 🍡 🍡 🥟 🍡 🍲 🥘 🥬 🥬 🥩 🥩 🥗 🍳 🍙 🍲 🥬 🍚 🍵 🥞 🥚 🥚 🥣 🥬 🍙 🌶️ 🍲 🍚 🍚 🍚 🧂 🌊 🌊 🐟 🐚',
-'🚶 👣 🚶 🏃 🏃 🐢 🧗 ⬇️ 🚸 🔄 ✋ 🪑 🧍 🛏️ 🌞 ✊ 🖐️ 🏋️ 🫸 🪢 ⚾ 🧤 ⚽ 🏓 🧱 🧺 📤 📥 🔓 🔒 🎀 🪢 📄 📖 🧼 🧽 🧹 🍂 🔍 🫣 😄 😭',
-'💛 💭 😄 😢 😨 😳 💌 💝 😠 ❤️ 🌙 🌠 😟 😱 💪 🦁 ⏳ 😌 😇 🦸 🦉 🤲 💧 🌞 🫶 🥳 🤗 😭 🥺 🍂 😔 😣 😮‍💨 🐣 🌸 😤 👍 👎 🥹 😲 😃 💗',
-'☀️ ✨ ⚡ 🍃 🌬️ 💨 🌧️ ☔ ❄️ 💧 ☁️ 🎈 ⚽ 🌀 🐇 👣 🩰 🐈 🐢 👶 🐧 🐛 🪱 😴 ☺️ 😁 😭 😢 😂 😆 💧 🚪 🥁 💥 🌊 🏞️ 🚰 🍂 ✏️ 🍎 🍲 🍳',
-'🎲 🛝 🌀 🪵 🎲 🪶 🦶 📃 🖐️ 🪁 🪁 🙈 🫣 🏃 🏃 🟫 🟣 🪨 🪵 🤼 🌀 🎀 🫖 🐴 🚂 🏖️ 💦 ❄️ ⛄ 🛷 🛷 🪢 🪵 🪢 🌾 🧺 🪵 🥣 🌾 🧺 🌱 🌾'
-]
-moreIcons.forEach(s=>icons.push(...s.split(' ')))
+const palette=['#d8f1ff','#e5f4d3','#ffeacb','#fce0d9','#ffefd3','#ffe3c7','#dfeafc','#ffdfeb','#e8e2ff','#dff4e9']
 const $=id=>document.getElementById(id),one=id=>words.find(x=>x.id==id),cat=x=>cats.find(c=>c.id===x.cat).name,esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const photos={},sources={},photoWords={1:'하늘',3:'태양',4:'달',6:'구름',7:'비 (날씨)',8:'눈 (날씨)',10:'안개',11:'이슬',12:'서리',13:'얼음',15:'불',19:'바다',32:'숲',38:'노을',39:'무지개',43:'나무',45:'꽃',58:'개나리',59:'민들레',61:'해바라기',69:'도토리',72:'복숭아',73:'딸기',74:'수박',75:'참외',76:'오이',77:'가지 (식물)',80:'마늘',85:'개',86:'강아지',87:'고양이',88:'소',90:'말 (동물)',92:'돼지',94:'닭',96:'오리',97:'토끼',98:'다람쥐',102:'여우',105:'사슴',114:'개구리',120:'나비',122:'개미',126:'잠자리',195:'쓰레받기',221:'가래떡',222:'송편',230:'비빔밥',242:'김밥',243:'떡볶이',244:'떡국',407:'눈사람'}
-async function fetchPhotos(){
-let ids=Object.keys(photoWords)
-for(let i=0;i<ids.length;i+=35)try{
-let list=ids.slice(i,i+35),url='https://ko.wikipedia.org/w/api.php?origin=*&format=json&action=query&prop=pageimages&pithumbsize=720&piprop=thumbnail%7Cname&pilicense=free&redirects=1&titles='+encodeURIComponent(list.map(id=>photoWords[id]).join('|'))
-let {query}=await (await fetch(url)).json()
-for(let id of list){
-let t=photoWords[id],r=query.redirects?.find(v=>v.from===t),p=Object.values(query.pages).find(v=>v.title===(r?.to||t))
-if(p?.thumbnail?.source.startsWith('https://upload.wikimedia.org/')&&p.pageimage&&!/\.svg$/i.test(p.pageimage)){
-photos[id]=p.thumbnail.source;sources[id]='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(p.pageimage)
-}}
-}catch{}
+function art(x){
+ const n=x.id-1, tile=n%20
+ return `<div class="art" aria-hidden="true"><span class="picture"><img src="word-art/atlas-${Math.floor(n/20)}.webp" alt="" decoding="async" loading="lazy" style="left:-${tile%5*100}%;top:-${Math.floor(tile/5)*100}%"></span></div>`
 }
-const source=x=>sources[x.id]?`<a class="sub" target="_blank" rel="noopener" href="${sources[x.id]}">사진 출처 · 저작자 및 이용 조건 ↗</a>`:''
 const icon=(d,fill='none')=>`<svg width="21" height="21" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
 const star=s=>icon('M12 2L15 8.5L22 9.4L17 14.5L18 22L12 18.5L6 22L7 14.5L2 9.4L9 8.5Z',s?'#ffc646':'none')
 let db={saved:[],seen:[],notes:{},best:0},local=true
@@ -111,7 +75,7 @@ results=page===2?db.saved.map(one):words.filter(x=>(!theme||x.cat===theme)&&(!q|
 if(sort)results.sort((a,b)=>(sort==='az'?1:-1)*a.word.localeCompare(b.word,'ko'))
 else if(q)results.sort((a,b)=>rank(a)-rank(b))
 $('title').innerHTML=(page===2?'별표한 낱말':q?'검색 결과':theme?cats.find(c=>c.id===theme).name:'전체 낱말')+`　<strong>${results.length}개</strong>`
-$('grid').innerHTML=results.slice(0,limit).map(x=>`<article class="card"><button class="whole" onclick="detail(${x.id})">${art(x,x.id>12)}<span class="cardfoot">${x.word}<span class="chip">${cat(x)}</span></span><span class="desc">${large?'눌러서 뜻 알아보기':x.meaning}</span></button><button aria-label="${x.word} 별표" aria-pressed="${isFav(x.id)}" class="star ${isFav(x.id)?'saved':''}" onclick="fav(${x.id})">${star(isFav(x.id))}</button></article>`).join('')||`<div class="empty">${page===2?'마음에 드는 낱말에 별표를 눌러 보세요.':'일치하는 낱말이 없어요.'}<br><button class="btn" style="margin:14px auto" onclick="go(0)">전체 낱말 보기</button></div>`
+$('grid').innerHTML=results.slice(0,limit).map(x=>`<article class="card"><button class="whole" onclick="detail(${x.id})">${art(x)}<span class="cardfoot">${x.word}<span class="chip">${cat(x)}</span></span><span class="desc">${large?'눌러서 뜻 알아보기':x.meaning}</span></button><button aria-label="${x.word} 별표" aria-pressed="${isFav(x.id)}" class="star ${isFav(x.id)?'saved':''}" onclick="fav(${x.id})">${star(isFav(x.id))}</button></article>`).join('')||`<div class="empty">${page===2?'마음에 드는 낱말에 별표를 눌러 보세요.':'일치하는 낱말이 없어요.'}<br><button class="btn" style="margin:14px auto" onclick="go(0)">전체 낱말 보기</button></div>`
 $('more').hidden=results.length<=limit;$('more').textContent=`더 보기　${limit} / ${results.length}`
 }
 function rank(x){let w=norm(x.word);return w===q?0:w.startsWith(q)||norm(initials(w))===q?1:w.includes(q)?2:3}
@@ -120,7 +84,7 @@ const favText=id=>star(isFav(id))+(isFav(id)?'저장됨':'보물함에 담기')
 function detail(id){
 hide();current=id;let x=one(id)
 if(!db.seen.includes(id)){db.seen.push(id);save();if(page===2)render()}
-pop.innerHTML=`<div class="row"><span class="chip">${cat(x)}</span><button class="btn" onclick="pop.close()">닫기 ×</button></div>${art(x,true)}${source(x)}
+pop.innerHTML=`<div class="row"><span class="chip">${cat(x)}</span><button class="btn" onclick="pop.close()">닫기 ×</button></div>${art(x)}
 <div class="row"><h2 class="bigword">${x.word}</h2><button class="btn" id="fav" onclick="fav(${id})">${favText(id)}</button></div>
 <div class="stack" style="margin-top:12px"><button class="btn primary" ${large?'':'hidden'} onclick="this.hidden=true;$('answer').hidden=false">뜻과 예문 공개</button>
 <div class="stack" id="answer" ${large?'hidden':''}><p>${x.meaning}</p><div class="box"><strong>예문</strong><p>${x.example}</p></div></div>
@@ -137,9 +101,9 @@ function speak(ex){
 let msg=$('voice');if(!window.speechSynthesis){msg.textContent='음성 재생을 지원하지 않는 기기예요.';return}
 speechSynthesis.cancel();let x=one(current),u=new SpeechSynthesisUtterance(ex?x.example:x.word);u.lang='ko-KR';u.rate=.88;u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))msg.textContent='한국어 음성 설정을 확인해 주세요.'};speechSynthesis.speak(u)
 }
-const types=['뜻 맞히기','초성 퀴즈','사진·그림 퀴즈','빈칸 채우기']
+const types=['뜻 맞히기','초성 퀴즈','그림 퀴즈','빈칸 채우기']
 let round,idx,score,kind,wrong,locked,choices
-function games(){scrollTo(0,0);main.innerHTML=`<section class="panel"><h2>고유어 놀이터</h2><p class="tip">한 번에 다섯 문제씩 풀어 보세요.</p><div class="tiles">${types.map((t,i)=>`<button class="tile" style="background:${palette[i]}" onclick="start(${i})"><b>${['📖','🔎','🖼️','✏️'][i]}</b>${t}<small>${['뜻에 맞는 낱말 찾기','초성과 뜻을 보고 찾기','사진이나 그림 보고 찾기','문장 속 낱말 찾기'][i]}</small></button>`).join('')}</div></section>`}
+function games(){scrollTo(0,0);main.innerHTML=`<section class="panel"><h2>고유어 놀이터</h2><p class="tip">한 번에 다섯 문제씩 풀어 보세요.</p><div class="tiles">${types.map((t,i)=>`<button class="tile" style="background:${palette[i]}" onclick="start(${i})"><b>${['📖','🔎','🖼️','✏️'][i]}</b>${t}<small>${['뜻에 맞는 낱말 찾기','초성과 뜻을 보고 찾기','그림 보고 낱말 찾기','문장 속 낱말 찾기'][i]}</small></button>`).join('')}</div></section>`}
 function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const visual=[1,3,4,5,6,7,8,10,11,13,14,15,19,38,39,43,45,61,72,73,74,76,77,80,87,88,90,92,94,95,96,97,98,102,103,105,114,120,121,122]
 function start(k){kind=k;let pool=k===2?visual.map(one):k===3?words.filter(x=>x.word.length>1&&x.example.includes(x.word)):words
@@ -149,13 +113,13 @@ let x=round[idx];locked=false
 let pool=kind===2?visual.map(one):words.filter(y=>y.cat===x.cat&&!x.meaning.includes(y.word)&&!(x.word==='아빠'&&y.word==='아버지')&&!(x.word==='엄마'&&y.word==='어머니'))
 let a=[x];for(let y of mix(pool)){if(!a.some(z=>z.word===y.word||z.meaning===y.meaning)&&(kind!==1||initials(y.word)!==initials(x.word))&&(kind!==2||![1,3,4,5,6,7,8,10,11].includes(x.id)||y.id>12))a.push(y);if(a.length===4)break}
 choices=mix(a)
-let clue=[x.meaning,`<div class="big">${initials(x.word)}</div>${x.meaning}`,art(x,true),x.example.replaceAll(x.word,' (　　 ) ')][kind]
+let clue=[x.meaning,`<div class="big">${initials(x.word)}</div>${x.meaning}`,art(x),x.example.replaceAll(x.word,' (　　 ) ')][kind]
 main.innerHTML=`<section class="panel"><div class="row"><h2>${types[kind]}</h2><button class="btn" onclick="games()">그만하기</button></div><div class="row"><strong>${idx+1} / 5 문제</strong><span>맞힌 문제 ${score}개</span></div><div class="progress"><div style="width:${20*(idx+1)}%"></div></div><div class="question center">${clue}</div><div class="tiles">${choices.map((y,i)=>`<button class="btn option" onclick="check(${i})">${y.word}</button>`).join('')}</div><div id="feedback" role="status"></div></section>`
 }
 function check(i){if(locked)return;locked=true;let x=round[idx],yes=choices[i]===x
 if(yes)score++;else wrong.push(x)
 document.querySelectorAll('.option').forEach((b,j)=>{b.disabled=true;if(choices[j]===x)b.classList.add('yes');else if(i===j)b.classList.add('no')})
-$('feedback').innerHTML=`<div class="box stack"><h2>${yes?'정답이에요!':'정답은 ‘'+x.word+'’입니다.'}</h2><p>${x.word} · ${x.meaning}</p><p>${x.example}</p>${kind===2?source(x):''}<button class="btn primary" onclick="if(++idx===5)finish();else ask()">${idx===4?'결과 보기':'다음 문제 →'}</button></div>`
+$('feedback').innerHTML=`<div class="box stack"><h2>${yes?'정답이에요!':'정답은 ‘'+x.word+'’입니다.'}</h2><p>${x.word} · ${x.meaning}</p><p>${x.example}</p><button class="btn primary" onclick="if(++idx===5)finish();else ask()">${idx===4?'결과 보기':'다음 문제 →'}</button></div>`
 $('feedback').scrollIntoView({block:'nearest'})}
 function finish(){scrollTo(0,0);db.best=Math.max(score,db.best);save();main.innerHTML=`<section class="panel center"><h2>탐험 완료!</h2><div class="big">${score} / 5</div><p>${wrong.length?'놓친 낱말을 다시 읽어 보세요.':'다섯 문제를 모두 맞혔어요!'}</p>${wrong.map(x=>`<div class="box"><b>${x.word}</b> · ${x.meaning}</div>`).join('')}<button class="btn primary" onclick="start(${kind})">다시 도전</button><button class="btn" onclick="games()">다른 퀴즈 선택</button></section>`}
 let chosen=1
@@ -176,5 +140,5 @@ for(let i=0;i<ids.length;i+=size)html+=`<section class="sheet"><h2>우리말 보
 ${ids.slice(i,i+size).map((id,j)=>`<div class="item"><b>${i+j+1}. ${written?one(id).word:'(　　　　　　　 )'}</b>　${one(id).meaning}${written?`<p style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:2">${esc(db.notes[id])}</p>`:'<div class="line"></div><div class="line"></div>'}</div>`).join('')}</section>`
 $('paper').innerHTML=html;$('paper').hidden=false;window.print()}
 window.onafterprint=()=>$('paper').hidden=true
-classLabel();go(0);fetchPhotos().then(()=>{if(page===0&&!pop.open&&!q&&limit===12&&theme)render()})
+classLabel();go(0);
 </script></html>
