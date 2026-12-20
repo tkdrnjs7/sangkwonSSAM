@@ -11,10 +11,26 @@ article{position:relative;color:#302252;background:#fff9e8;border-radius:30px;bo
 hr{border:0;border-top:2px dashed #e9d5b0;margin:5% 0}#badge{border-radius:40px;display:inline-block;padding:.3em .94em;font-size:.9em}#question{min-height:6em;display:flex;align-items:center;justify-content:center;font-size:1.56em;line-height:1.4;letter-spacing:-.028em;text-wrap:balance;padding:.34em 0}mark{background:linear-gradient(transparent 48%,#ffdf70 48%,#ffdf70 92%,transparent 92%);color:inherit}#spin{width:100%;background:linear-gradient(#ff716b,#f54359);border:2px solid #ff9390;box-shadow:0 5px #b92b4b;border-radius:18px;color:white;font-size:1.4em;padding:.49em;text-shadow:0 2px #ca344b}footer{text-align:center;color:#e3dafa;margin:1vh 0 2.5vh;font-size:clamp(16px,2.3vh,23px);letter-spacing:.04em}footer span{color:#ffda75;margin:0 6px}
 dialog{background:#fffaee;color:#342658;width:min(660px,94vw);padding:24px;border-radius:24px;border:4px solid #ffda8e;max-height:85svh}dialog::backdrop{background:#090929b8}h2{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;font-weight:400;font-size:26px}input{padding:10px 14px;border:2px solid #ddd4ef;border-radius:13px;width:100%}#tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}#tabs button{padding:7px 12px;border-radius:20px;background:#ebe4fa;font-size:17px}#tabs .on{background:#623abb;color:white}#list{display:grid;grid-template-columns:1fr 1fr;max-height:48svh;overflow:auto;gap:7px}#list button{background:white;border:1px solid #eadfc8;padding:12px;border-radius:12px;text-align:left;justify-content:flex-start;font-size:18px}#list button:hover{background:#ffe59f}.history #list{grid-template-columns:1fr}.history #list button{display:block}.history strong{display:block;color:#8250bd;font-weight:400;margin-bottom:6px}.pop{animation:pop .4s}@keyframes pop{50%{transform:scale(1.06)}}
 @media(max-aspect-ratio:11/10),(max-width:700px){nav{position:relative;top:auto;right:auto;margin:12px 15px 0}nav button{height:36px;min-width:36px;font-size:15px}header{margin:12px 0 14px}h1{font-size:min(10vw,64px)}header p{font-size:clamp(16px,4vw,23px)}main{display:flex;flex-direction:column;width:min(92vw,560px);gap:22px;margin:0 auto 20px}.machine{width:min(65vw,31svh,400px)}article{width:100%;font-size:clamp(16px,4vw,22px);padding:4% 5% 5%}hr{margin:3% 0}#question{min-height:5em;font-size:1.4em}#list button{font-size:16px}dialog{padding:15px}}
+:root{--camp:#176854;--wash:#e1f3e8;--ink2:#163d37}
+.campBanner,.campSteps,.campTools{font-family:Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all;letter-spacing:-.035em}
+.campBanner{isolation:isolate;display:flex;position:relative;align-items:center;justify-content:space-between;overflow:hidden;padding:18px clamp(22px,3vw,46px);gap:18px;border:1px solid #17344412;border-radius:26px;background:linear-gradient(115deg,var(--wash),#fffdf5 74%);color:var(--ink2);text-align:left;box-shadow:0 5px 20px #172b4307}
+.campBanner h1{font-size:clamp(28px,3.4vw,49px);font-weight:950;line-height:1.25;margin:9px 0 11px;letter-spacing:-.065em;color:var(--ink2);background:none;text-shadow:none;-webkit-text-fill-color:currentColor}
+.campBanner b{color:var(--camp);font-size:15px}.campBanner p{font-size:17px;font-weight:600;margin:0;line-height:1.58;color:var(--ink2)}.campBanner img{width:27%;max-height:170px;object-fit:contain;mix-blend-mode:multiply}
+.campSteps,.campTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.campSteps{padding:8px;background:#fff;border:1px solid #25466718;border-radius:20px;box-shadow:0 5px 18px #142c4607}
+.campSteps button,.campTools button{color:var(--camp);background:var(--wash);font:inherit;font-weight:800;border-radius:13px;cursor:pointer;padding:11px 14px;border:1px solid transparent;line-height:1.35;transition:.18s}
+.campSteps button{flex:1;background:#f4f7f7;white-space:nowrap}
+.campSteps button.done,.campTools button.active,.campTools button.mainAction,.campSteps button:hover,.campTools button:hover{background:var(--camp);color:white}
+.campTools small{font-size:14px;color:#45585e}
+button:focus-visible,a:focus-visible{outline:3px solid #f79f41;outline-offset:2px}
+@media(max-width:700px){.campBanner{padding:19px;display:block;border-radius:21px}.campBanner img{position:absolute;width:25%;right:6px;top:8px;height:76px}.campBanner h1{max-width:76%;font-size:clamp(21px,5.7vw,31px)}.campBanner b{font-size:12px}.campBanner p{font-size:14px;margin-top:14px}.campSteps{gap:5px;margin:12px 0;padding:5px}.campSteps button,.campTools button{padding:10px 8px;font-size:14px}.campSteps button{flex:1 1 40%}}
+@media print{.campSteps,.campBanner,.campTools{display:none!important}}
+:root{--camp:#514182;--wash:#eee7ff}body{background:radial-gradient(ellipse at 28% 75%,#305b94,#243266 50%,#19183f 95%)}article{background:#fffefa;border:3px solid #ffdb89;box-shadow:0 7px #cc935d,0 18px 55px #100c345c;border-radius:30px}#question{min-height:5.2em}#spin{background:linear-gradient(#fc6959,#e33a50);border-radius:18px}#twistBar{display:flex;gap:.4em;margin-top:1em}#twistBar button{flex:auto;background:#efebfc;border-radius:12px;padding:.6em .3em;color:#453379;font-size:.88em}#twistBar button[aria-pressed=true]{background:#413777;color:white}#twistNote{font:17px/1.55 sans-serif}#twistNote #noteQuestion{padding:14px;background:#fff0c7;border-radius:14px}#twistNote textarea{font:inherit;width:100%;border-radius:12px;border:1px solid #cdc7dc;padding:12px;margin:6px 0 12px;resize:vertical}#noteStatus{font-size:14px}#noteSheet{display:none}#noteSheet p{white-space:pre-wrap;overflow-wrap:anywhere}
+@media print{body,html{background:white;display:block;color:black}body>*:not(#noteSheet){display:none!important}#noteSheet{display:block;padding:1cm;font:18px/1.8 sans-serif}#noteSheet p{border-bottom:1px solid #bbb;min-height:40mm}}
 </style>
 <div id=sky></div><svg class=land viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#413586" d="M0 60Q160 240 330 180T720 160T1120 180Q1320 130 1440 30V300H0"/><path fill="#292663" d="M0 120Q100 102 240 205T660 230T1020 224T1440 143V300H0"/><g id=trees fill="#1b1c50"/><path fill="#1b1c50" d="M0 175Q310 292 655 269T1050 246T1440 163V300H0"/></svg>
 <nav><button id=hist>기록</button><button id=sound aria-label="소리 끄기"></button><button id=full aria-label="전체 화면"></button></nav>
-<header><h1><i>✦</i>동화 <span>반전 룰렛</span><i>✦</i></h1><p>우리가 아는 동화, 이야기가 달라진다면?</p></header>
+<header><h1><i>✦</i>동화 <span>반전 룰렛</span><i>✦</i></h1><p>동화 100편에서 인물, 사건, 배경을 바꿔 보세요.</p></header>
 <main><div class=machine><svg class=stand viewBox="0 0 360 110"><path d="M70 5H290L340 97H20Z" fill="#7048b3" stroke="#281656" stroke-width="9"/><rect x="6" y="77" width="348" height="28" rx="14" fill="#ffac41" stroke="#582456" stroke-width="8"/><path d="M24 85H336" stroke="#ffe798" stroke-width="7" stroke-linecap="round"/></svg>
 <svg id=wheel viewBox="-260 -260 520 520" role=img aria-label="인물, 사건, 배경 반전 룰렛"><defs>
 <linearGradient id=gold x2="0" y2="1"><stop stop-color="#fff397"/><stop offset=".55" stop-color="#ffbd45"/><stop offset="1" stop-color="#ee7924"/></linearGradient>
@@ -24,9 +40,9 @@ dialog{background:#fffaee;color:#342658;width:min(660px,94vw);padding:24px;borde
 <circle r="255" fill="url(#gold)" stroke="#401b60" stroke-width="7"/><circle r="241" fill="#a34744"/><circle r="218" fill="#ffdb78"/><g id=lights></g><g id=dial></g>
 <circle r="63" fill="#47225688" cy="5"/><circle r="60" fill="url(#gold)" stroke="#a14b37" stroke-width="4"/><circle r="48" fill="#6236a3" stroke="#fff5b0" stroke-width="4"/><path d="M0-35L11-13L36-10L18 8L22 33L0 21L-22 33L-18 8L-36-10L-11-13Z" fill="url(#gold)" stroke="#fff6b1" stroke-linejoin="round" stroke-width="4"/><path d="M-8-1v4M8-1v4M-4 8q4 5 8 0" fill="none" stroke="#633339" stroke-width="3" stroke-linecap="round"/></svg>
 <svg class=pin viewBox="0 0 70 85"><path d="M6 36A30 30 0 1 1 64 36L35 80Z" fill="#ff4260" stroke="#812040" stroke-width="5" stroke-linejoin="round"/><circle cx="35" cy="28" r="13" fill="#fff1a0" stroke="#ffc155" stroke-width="5"/></svg></div>
-<article><div class=pick><button id=choose></button><button id=random></button></div><hr><section aria-live=polite><span id=badge></span><div id=question></div></section><button id=spin></button></article></main>
+<article><div class=pick><button id=choose></button><button id=random></button></div><hr><section aria-live=polite><span id=badge></span><div id=question></div></section><button id=spin></button><div id="twistBar"><button id="quickSpin" aria-pressed="false">빠른 뽑기</button><button id="openNote">반전 이야기 쓰기 ✎</button></div></article></main>
 <footer>상권쌤 <span>X</span> 두클래스</footer>
-<dialog id=modal><h2><span id=head></span><button id=close aria-label="닫기">✕</button></h2><div id=filters><input id=search type=search placeholder="동화 제목 검색" aria-label="동화 제목 검색"><div id=tabs></div></div><div id=list></div></dialog>
+<dialog id="twistNote"><h2>반전 이야기 수첩<button id="closeNote" aria-label="닫기">✕</button></h2><strong id="noteTitle"></strong><p id="noteQuestion"></p><label>무엇이 달라졌나요?<textarea id="changeIdea" rows="3" placeholder="원래 이야기와 비교해 보세요."></textarea></label><label>그다음에는 어떤 일이 일어날까요?<textarea rows="5" id="newEnding" placeholder="새로운 사건과 결말을 써 보세요."></textarea></label><div id="noteStatus"></div><div class="campTools"><button id="notePrint">인쇄 · PDF</button><button id="noteText">글 저장</button><button id="noteClear">비우기</button></div></dialog><section id="noteSheet"></section><dialog id=modal><h2><span id=head></span><button id=close aria-label="닫기">✕</button></h2><div id=filters><input id=search type=search placeholder="동화 제목 검색" aria-label="동화 제목 검색"><div id=tabs></div></div><div id=list></div></dialog>
 <script>
 const books=`토끼전|토끼가 용궁에서 소문난 한의사였다면|토끼와 자라가 힘을 합쳐 용왕님의 병을 고칠 약초를 찾았다면|용궁이 우리 학교 수영장 바닥으로 이사 왔다면
 흥부와 놀부|놀부가 다친 제비를 먼저 발견하고 정성껏 치료해 주었다면|박을 타자 내일의 흥부가 튀어나와 “다음 박은 열지 마!”라고 외쳤다면|제비가 아파트 100층 베란다에 거대한 박을 키웠다면
@@ -136,7 +152,7 @@ for(let i=0;i<135;i++){let s=Math.random()*3+1;$('sky').insertAdjacentHTML('befo
 for(let i=0;i<40;i++)$('trees').innerHTML+='<path transform="translate('+(i%2?1440-i*7:i*7)+' '+(188+i*2)+') scale('+(Math.random()*.9+.35)+')" d="M-5 10V-15H-32L-15-44H-25L-11-70H-17L0-115L17-70H11L25-44H15L32-15H5V10Z"/>'
 for(let i=0;i<36;i++)$('lights').innerHTML+='<circle transform="rotate('+i*10+')" cy="-230" r="7" fill="#fffac3" stroke="#ffb947" stroke-width="2"/>'
 for(let i=0;i<9;i++){let t=i%3;$('dial').innerHTML+='<g transform="rotate('+i*40+')"><path d="M0 0L-73.2-201.1A214 214 0 0 1 73.2-201.1Z" fill="'+colors[t]+'" stroke="#fff7e1" stroke-width="4"/><use href="#'+['face','bolt','mount'][t]+'" y="-173"/><text text-anchor="middle" y="-105" font-size="35" fill="'+inks[t]+'">'+types[t]+'</text></g>'}
-let book=0,type=1,mix=false,busy=false,angle=-40,sound=true,ctx,log=[],cat=0,deck=[],bags=books.map(()=>[]),last=books.map(()=>-1)
+let book=0,type=-1,mix=false,busy=false,angle=0,sound=true,ctx,log=[],cat=0,deck=[],bags=books.map(()=>[]),last=books.map(()=>-1)
 last[0]=1
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function audio(){ $('sound').innerHTML=icon('M3 9h4l5-5v16l-5-5H3Z'+(sound?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6M22 9l-6 6'));$('sound').title=$('sound').ariaLabel=sound?'소리 끄기':'소리 켜기'}
@@ -150,18 +166,18 @@ let a=type<0?'':books[book][type+1],words=a.split(' '),cut=Math.max(0,words.leng
 q.innerHTML=type<0?'<div>인물, 사건, 배경 중<br>무엇이 달라질까요?</div>':'<div>만약 '+words.slice(0,cut).join(' ')+' <mark>'+words.slice(cut).join(' ')+'?</mark></div>'
 $('spin').innerHTML=icon('M21 10a9 9 0 1 0-2 8M21 3v7h-7')+'룰렛 돌리기'}
 $('random').onclick=()=>{mix=!mix;draw()};draw()
-function spin(){if(busy||$('modal').open)return;busy=true;try{if(sound){ctx??=new AudioContext();ctx.resume()}}catch{}
+function spin(){if(busy||$('modal').open||$('twistNote').open)return;busy=true;try{if(sound){ctx??=new AudioContext();ctx.resume()}}catch{}
 for(let id of ['choose','random','spin','hist'])$(id).disabled=true
 if(mix){if(!deck.length)deck=shuffle(books.map((_,i)=>i));if(deck.at(-1)===book&&deck.length>1)deck.unshift(deck.pop());book=deck.pop()}
 let bag=bags[book];if(!bag.length){bag.push(...shuffle([0,1,2]));if(bag.at(-1)===last[book])bag.unshift(bag.pop())}type=bag.pop();last[book]=type
-let target=-(type+3*Math.floor(Math.random()*3))*40,delta=1440+(target-angle+720)%360,start=performance.now(),prev=-1,step=-1,reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+let target=-(type+3*Math.floor(Math.random()*3))*40,delta=1440+(target-angle+720)%360,start=performance.now(),prev=-1,step=-1,reduced=$('quickSpin').getAttribute('aria-pressed')==='true'||matchMedia('(prefers-reduced-motion:reduce)').matches
 $('spin').textContent='돌아가는 중…';$('badge').textContent='반전 뽑는 중';$('question').classList.remove('pop');$('question').innerHTML='<div>만약…?</div>'
 function frame(now){let p=Math.min(1,Math.max(0,(now-start)/(reduced?350:3200))),rot=angle+delta*(1-(1-p)**3)
 if(!reduced)$('dial').setAttribute('transform','rotate('+rot+')')
 if(Math.round(rot/40)!==prev){prev=Math.round(rot/40);tone(640)}
 if(mix&&Math.floor(p*17)!==step){step=Math.floor(p*17);title(p>.62||reduced?book:Math.floor(Math.random()*100))}
 if(p<1)return requestAnimationFrame(frame)
-angle=target;log.unshift([book,type]);busy=false;draw();$('question').classList.add('pop');[523,659,784,1046].forEach((n,i)=>tone(n,.4,i*.09));for(let id of ['choose','random','spin','hist'])$(id).disabled=false}
+angle=target;log.unshift([book,type]);log.length=Math.min(100,log.length);try{sessionStorage.setItem('twists',JSON.stringify(log))}catch{}busy=false;draw();$('question').classList.add('pop');[523,659,784,1046].forEach((n,i)=>tone(n,.4,i*.09));for(let id of ['choose','random','spin','hist'])$(id).disabled=false}
 requestAnimationFrame(frame)}
 $('spin').onclick=spin
 function select(n,t=-1){book=n;type=t;mix=false;if(t>=0){angle=-t*40;last[n]=t;bags[n]=[]}draw();$('modal').close()}
@@ -173,7 +189,33 @@ function openPanel(h){$('modal').className=h?'history':'';$('head').textContent=
 if(h)$('list').innerHTML=log.map(([n,t])=>'<button onclick="select('+n+','+t+')"><strong>'+books[n][0]+' · '+types[t]+'</strong>만약 '+books[n][t+1]+'?</button>').join('')||'아직 뽑은 이야기가 없어요.'
 else{cat=0;$('search').value='';filter()}$('modal').showModal();$('list').scrollTop=0}
 $('choose').onclick=()=>openPanel(false);$('hist').onclick=()=>openPanel(true);$('close').onclick=()=>$('modal').close()
-document.onkeydown=e=>{if(e.code==='Space'&&!$('modal').open&&!e.repeat&&e.target.tagName!=='BUTTON'){e.preventDefault();spin()}}
+document.onkeydown=e=>{if(e.code==='Space'&&!$('twistNote').open&&!$('modal').open&&!e.repeat&&e.target.tagName!=='BUTTON'){e.preventDefault();spin()}}
+
+;(()=>{
+try{log=JSON.parse(sessionStorage.getItem('twists')||'[]').filter(([n,t])=>books[n]&&types[t])}catch{log=[]}
+let key
+const fields=[$('changeIdea'),$('newEnding')]
+$('quickSpin').onclick=e=>{let b=e.currentTarget,v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);b.textContent=v?'✓ 빠른 뽑기':'빠른 뽑기'}
+$('openNote').onclick=()=>{
+ if(busy)return
+ if(type<0)return alert('룰렛을 먼저 돌려서 반전 조건을 뽑아 주세요.')
+ key='fairy-note:'+book+'-'+type
+ $('noteTitle').textContent=books[book][0]+' · '+types[type]+' 바꾸기'
+ $('noteQuestion').textContent='만약 '+books[book][type+1]+'?'
+ let a=[]
+ try{a=JSON.parse(sessionStorage.getItem(key)||'[]')}catch{}
+ fields.forEach((f,i)=>f.value=a[i]||'')
+ $('noteStatus').textContent='이 탭에서 조건별로 보관해요. 탭을 닫기 전에 글을 저장하세요.'
+ $('twistNote').showModal()
+}
+fields.forEach(f=>f.oninput=()=>{try{sessionStorage.setItem(key,JSON.stringify(fields.map(x=>x.value)))}catch{$('noteStatus').textContent='임시 저장이 안 돼요. 글 저장을 눌러 주세요.'}})
+$('closeNote').onclick=()=>$('twistNote').close()
+$('noteClear').onclick=()=>{if(confirm('이 조건에 쓴 글을 지울까요?')){fields.forEach(f=>f.value='');fields[0].oninput()}}
+function parts(){return [$('noteTitle').textContent,$('noteQuestion').textContent,'무엇이 달라졌나요?',fields[0].value,'그다음에는 어떤 일이 일어날까요?',fields[1].value]}
+$('noteText').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([parts().join('\n\n')],{type:'text/plain;charset=utf-8'}));a.download=books[book][0]+'_반전이야기.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('notePrint').onclick=()=>{$('noteSheet').replaceChildren(...parts().map((v,i)=>{const x=document.createElement(['h2','div','h3','p','h3','p'][i]);x.textContent=v;return x}));$('twistNote').close();window.print();$('twistNote').showModal()}
+
+})();
 </script></html>
 <!--Copyright 2018 The Jua Project Authors
 
