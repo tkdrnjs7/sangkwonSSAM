@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>오늘의 급식 메뉴 정하기 - 수정본</title>
+<title>오늘의 급식 메뉴 정하기</title>
 <style>
   :root{
     --bg:#f7f4ea; --panel:#fffdf7; --green:#3f6b4f; --yellow:#f4d97a;
@@ -185,6 +185,30 @@
     -webkit-backdrop-filter:blur(8px);
   }
 
+
+  .food{display:inline-block;vertical-align:middle;position:relative;overflow:hidden;width:100%;aspect-ratio:1;mix-blend-mode:multiply;pointer-events:none}
+  .food img{position:absolute;width:500%;height:400%;max-width:none;max-height:none}
+  .menu-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:13px 9px;border:2px solid #ece8dc}
+  .menu-card .food{width:min(100%,136px)}
+  .menu-name{font-size:18px;margin-top:3px}
+  .menu-price{margin-top:2px}
+  .menu-desc,.small-note{color:#656e66}
+  .nutrients{justify-content:center}
+  .tray{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(156px,auto) minmax(176px,auto);gap:6px}
+  .tray-slot{padding:9px 2px;border-radius:17px}
+  .slot-name{word-break:normal;overflow-wrap:anywhere;line-height:1.22;font-size:13px}
+  .slot-emoji{width:100%;display:grid;place-items:center}
+  .slot-emoji .food{max-width:68px}
+  .rice .food,.soup .food{max-width:96px}
+  .result-item .food{width:42px;margin-right:6px}
+  .result-item{align-items:center}
+  .tabs{position:sticky;top:0;z-index:3;background:var(--panel);padding:10px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tab{padding:11px 2px}
+  @media(max-width:760px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tray-slot.rice{grid-column:1/3;grid-row:2}.tray-slot.soup{grid-column:3/5;grid-row:2}.tray-wrap,.result-tray-wrap{padding:7px}.menu-card .food{width:min(100%,114px)}.tabs{gap:4px}.tab{font-size:13px}.slot-name{font-size:12px}.menu-name{font-size:16px}.result-card{padding:10px}}
+  @media(max-width:400px){.panel{padding:10px}.tray{gap:3px}.slot-price,.slot-label{font-size:11px}.result-item .food{width:28px}.tab{font-size:12px}}
+#jumpTray,.returnMenu{border:none;color:#28583f;background:#edf5ee;border-radius:12px;padding:9px;font-weight:800;cursor:pointer}
+#jumpTray{grid-column:1/-1;font-size:14px}.returnMenu{float:right;margin-left:10px}.panel-title>div{width:100%}
+.menu-card .food,.slot-emoji .food,.result-item .food{border-radius:45%}
 </style>
 </head>
 <body>
@@ -217,11 +241,11 @@
         </div>
       </div>
 
-      <div class="tabs">
+      <div class="tabs" id="lunchTabs">
         <button class="tab active" data-cat="밥">🍚 밥</button>
         <button class="tab" data-cat="국">🥣 국</button>
         <button class="tab" data-cat="반찬">🥢 반찬</button>
-        <button class="tab" data-cat="보조식">🍎 보조식</button>
+        <button class="tab" data-cat="보조식">🍎 보조식</button><button type="button" id="jumpTray" onclick="document.querySelector('aside').scrollIntoView({block:'start'})"></button>
       </div>
 
       <div class="menu-grid" id="menuGrid"></div>
@@ -230,7 +254,7 @@
     <aside class="panel">
       <div class="panel-title">
         <div>
-          <h2>내 급식판</h2>
+          <button class="returnMenu" onclick="document.getElementById('lunchTabs').scrollIntoView()">↑ 메뉴로</button><h2>내 급식판</h2>
           <div class="small-note">위쪽 4칸은 반찬 3개와 보조식, 아래쪽은 밥과 국입니다.</div>
         </div>
       </div>
@@ -478,6 +502,29 @@ const fmt=n=>n.toLocaleString('ko-KR')+'원';
 const totalPrice=()=>[selected.밥,selected.국,...selected.반찬,selected.보조식].filter(Boolean).reduce((s,i)=>s+i.price,0);
 const selectedIds=()=>[selected.밥?.id,selected.국?.id,...selected.반찬.map(x=>x.id),selected.보조식?.id].filter(Boolean);
 
+
+// Each local WebP sheet contains five columns and four rows.
+const foodSheets=new Map();
+function tile(m){
+  const i=menus.indexOf(m);
+  return [Math.floor(i/20),i%5,Math.floor(i/5)%4];
+}
+function foodImage(m){
+  const [sheet,col,row]=tile(m);
+  if(!foodSheets.has(sheet)){
+    const pic=new Image();
+    pic.src='lunch-img/plate-'+sheet+'.webp';
+    foodSheets.set(sheet,pic);
+  }
+  return `<span class="food" aria-hidden="true"><img alt="" src="lunch-img/plate-${sheet}.webp" style="left:-${col*100}%;top:-${row*100}%" onerror="this.parentNode.textContent='${m.emoji}'"></span>`;
+}
+function drawFood(ctx,item,x,y,size){
+  const [sheet,col,row]=tile(item),img=foodSheets.get(sheet);
+  ctx.save();
+  ctx.globalCompositeOperation='multiply';
+  ctx.drawImage(img,col*200,row*200,200,200,x-size/2,y-size/2,size,size);
+  ctx.restore();
+}
 function renderMenu(){
   const grid=document.getElementById('menuGrid');
   grid.innerHTML='';
@@ -491,7 +538,7 @@ function renderMenu(){
     btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
     const tags=m.nut.map((n,i)=>`<span class="nutrient ${i%2?'green':''}">${n}</span>`).join('');
     btn.innerHTML=`
-      <div class="emoji">${m.emoji}</div>
+      ${foodImage(m)}
       <div class="menu-name">${m.name}</div>
       <div class="menu-price">${fmt(m.price)}</div>
       <div class="menu-desc">${m.desc}</div>
@@ -554,7 +601,7 @@ function fillSlot(prefix, item, fallbackEmoji){
   if(!emojiEl || !nameEl || !priceEl) return;
 
   if(item){
-    emojiEl.textContent=item.emoji;
+    emojiEl.innerHTML=foodImage(item);
     nameEl.textContent=item.name;
     priceEl.textContent=fmt(item.price);
   }else{
@@ -597,6 +644,9 @@ function updateAll(){
   ];
 
   ['ruleRice','ruleSoup','ruleSide','ruleExtra','ruleBudget'].forEach((id,i)=>setRule(id,checks[i]));
+  const jump=document.getElementById('jumpTray');
+  jump.textContent=(remain<0?'예산 초과 '+fmt(-remain):'남은 예산 '+fmt(remain))+'　·　급식판 보기 '+selectedIds().length+'/6 ↓';
+  jump.style.color=remain<0?'#ad3929':'#28583f';
   const complete=checks.every(Boolean);
   document.getElementById('completeBtn').disabled=!complete;
 
@@ -638,7 +688,7 @@ function buildResult(){
   document.getElementById('resultList').innerHTML = rows.map(([label,item])=>`
     <div class="result-item">
       <span>${label}</span>
-      <span><b>${item ? item.emoji+' '+item.name : '-'}</b> ${item ? '('+fmt(item.price)+')' : ''}</span>
+      <span><b>${item ? foodImage(item)+item.name : '-'}</b> ${item ? '('+fmt(item.price)+')' : ''}</span>
     </div>
   `).join('');
 
@@ -651,6 +701,7 @@ function buildResult(){
 document.querySelectorAll('.tab').forEach(btn=>{
   btn.addEventListener('click',()=>{
     category=btn.dataset.cat;
+    const tabs=document.getElementById("lunchTabs");if(tabs.getBoundingClientRect().top<=1)tabs.scrollIntoView();
     document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));
     renderMenu();
   });
@@ -724,7 +775,7 @@ function drawSlotToCanvas(ctx, x, y, w, h, label, item, fallbackEmoji){
   ctx.font = '42px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#2f352f';
-  ctx.fillText(item ? item.emoji : fallbackEmoji, x + w/2, y + h/2 - 8);
+  if(item) drawFood(ctx,item,x+w/2,y+h/2-15,h-92);
 
   drawCenteredText(
     ctx,
@@ -749,7 +800,12 @@ function drawSlotToCanvas(ctx, x, y, w, h, label, item, fallbackEmoji){
   }
 }
 
-function saveResultAsImage(){
+async function saveResultAsImage(){
+  try{
+    await Promise.all(Array.from(foodSheets.values(),img=>img.decode()));
+  }catch{
+    alert('음식 그림을 불러오지 못했어요. 연결을 확인하고 새로고침해 주세요.');return;
+  }
   const total = totalPrice();
 
   // 예산(4,000원)을 초과한 식단은 이미지로 저장할 수 없습니다.
@@ -881,8 +937,9 @@ function saveResultAsImage(){
 
     ctx.fillStyle = '#2f352f';
     ctx.font = 'bold 20px Pretendard, Noto Sans KR, Apple SD Gothic Neo, sans-serif';
-    const itemText = item ? `${item.emoji} ${item.name}` : '-';
-    ctx.fillText(itemText, 1055, ry);
+    const itemText = item ? item.name : '-';
+    if(item) drawFood(ctx,item,1068,ry,44);
+    ctx.fillText(itemText, 1100, ry, 156);
 
     ry += 60;
   });
