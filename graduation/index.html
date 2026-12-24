@@ -1,0 +1,74 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>우리들의 엔딩 | 상권쌤의 졸업 영상 스튜디오</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#282638;background:#f6f6fb;font:15px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.45px}header,.row,nav,.controls,.tabs,.themes{display:flex;align-items:center;gap:10px}header{height:76px;background:white;padding:0 4%;border-bottom:1px solid #e7e6ef}strong{font-size:24px;letter-spacing:-2px}header span{color:#636075;border-left:1px solid #dddce8;padding-left:16px;margin-left:7px;font-weight:600}.push{margin-left:auto}button,input,textarea,select,.file{font:inherit;color:inherit;letter-spacing:inherit}button,.file,select{cursor:pointer}button,.file{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:white;border:1px solid #dfdfea;border-radius:10px;padding:11px 15px;font-weight:600;white-space:nowrap}button:hover,.file:hover{background:#f5f2ff;color:#613ece}button:disabled{opacity:.6}svg{width:19px;height:19px;flex:none}.primary,#play{background:#6843df;color:white;border:0}.primary{padding:13px 21px;box-shadow:0 3px 7px #5935bc20}.primary:hover,#play:hover{background:#5731c7}main{display:grid;grid-template-columns:360px minmax(0,1fr);max-width:1460px;margin:auto;padding:32px 4%;gap:32px}aside{background:white;border:1px solid #e7e6ef;border-radius:20px;align-self:start;box-shadow:0 4px 18px #26245204}nav{border-bottom:1px solid #ecebf2;padding:0 16px;gap:0}nav button{flex:1;border:none;border-radius:0;padding:19px 0;color:#747286;border-bottom:3px solid transparent}nav .on{color:#6942db;border-color:#6942db}.box{padding:22px}label,.label{display:block;font-weight:650;margin:21px 0 9px}.row.label{display:flex}.box>label:first-child{margin-top:0}.tabs{background:#f2f1f7;padding:4px;border-radius:11px;gap:3px}.tabs button{background:none;border:0;flex:1;font-size:14px;color:#777487;padding:10px 7px}.tabs .on{background:white;color:#643cd8;box-shadow:0 1px 5px #34225d16}input:not([type=range],[type=checkbox]),textarea,select{width:100%;border:1px solid #dfdfe9;border-radius:10px;background:#fff;padding:12px;outline-color:#835cf6;line-height:1.55}textarea{resize:vertical;display:block}small,.muted{color:#757388;font-size:13px;font-weight:400;line-height:1.65}small{display:block;margin-top:7px}.text{border:none;background:transparent;font-size:13px;color:#6641db;padding:3px}.tag{font-size:12px;background:#f0ebff;color:#6942db;border-radius:6px;padding:4px 7px}.foot{border-top:1px solid #eeeef4;padding:16px 20px;font-size:12px;color:#726f86}.foot svg{width:16px}h2{font-size:19px;margin:0;letter-spacing:-.8px}.top{margin:1px 0 16px}.top select{width:auto;padding:7px 10px;font-size:13px}.screen{display:flex;background:#171524;border-radius:16px;overflow:hidden;align-items:center;justify-content:center;aspect-ratio:16/9;box-shadow:0 8px 24px #23145012}canvas{height:100%;max-width:100%;object-fit:contain}.screen:fullscreen{aspect-ratio:auto}input{accent-color:#7049e6}input[type=range]{min-width:0;flex:1;cursor:pointer;height:5px;width:100%}.controls{padding:17px 0;gap:14px;font:13px ui-monospace,monospace;letter-spacing:0}.controls button{background:none;border:none;padding:4px}#play{border-radius:50%;width:41px;height:41px;flex:none}.themes{gap:14px;align-items:start;margin-top:16px}.themes button,.themes .file{padding:0;flex:1;min-width:0;display:block;background:none;border:0;font-size:13px;color:#626074;margin:0;text-align:center}.themes i{display:grid;place-items:center;aspect-ratio:1.65;border-radius:11px;background-size:cover;background-position:center;margin-bottom:9px}.themes .on i{outline:3px solid #744bea;outline-offset:2px}.themes .on{color:#6641db}.themes .file i{border:1.5px dashed #c6c2d9;background-color:#eeedf6}.themes svg{width:25px;height:25px}.sep{border-top:1px solid #e1dfea;padding-top:22px;margin-top:8px}#alert{color:#995737}#reset{font-size:13px}.file{margin-top:12px;width:100%}dialog{border:0;border-radius:18px;padding:25px;width:min(410px,95%);color:inherit}dialog::backdrop{background:#16112788}progress{width:100%;accent-color:#6741da}p{line-height:1.6}a{color:#6641db} [hidden]{display:none!important}
+@media(max-width:960px){main{grid-template-columns:310px minmax(0,1fr);gap:20px;padding:20px 2%}.box{padding:16px}.themes{gap:9px}.themes button,.themes .file{font-size:12px}.controls{gap:6px}}
+@media(max-width:760px){header{height:62px;gap:6px}header span,#reset span,.hide{display:none}header button{padding:8px}.primary{padding:10px 13px}main{display:flex;flex-direction:column;padding:18px 4%;gap:21px}aside{order:2;width:100%}.themes{margin-top:12px}.sep{padding-top:12px;margin:0}.controls{padding:10px 0;font-size:11px}.controls svg{width:17px}.top{margin-bottom:10px}h2{font-size:16px}.themes i{border-radius:7px}#play{width:34px;height:34px}.screen{border-radius:10px}.top .muted{display:none}.screen.portrait{aspect-ratio:1.1}}
+</style>
+<link rel="stylesheet" href="studio.css">
+<header><img class="portraitLogo" src="profile.webp" alt="상권쌤"><div class="brand"><strong>우리들의 엔딩</strong><div>상권쌤의 졸업 영상 스튜디오</div></div>
+<small class="push" id="draftHint"></small><button id="reset" title="초기화" data-i="undo" aria-label="초기화"></button><button id="project" data-i="folder">작업 파일</button><button class="primary" id="save" data-i="download">영상 저장</button></header>
+<dialog id="projectBox"><h2>작업 파일</h2><p>학교명, 명단, 문구와 편집 설정을 이 기기에 파일로 저장합니다. 직접 추가한 사진, 영상과 음악은 다시 선택해 주세요.</p><div class="row"><button id="saveWork" class="primary">작업 저장</button><label class="file" style="margin:0">불러오기<input id="loadWork" type="file" accept=".json" hidden></label></div><small>학생 이름이 포함된 파일은 안전하게 보관해 주세요.</small><button class="text" onclick="this.closest('dialog').close()">닫기</button></dialog>
+<main><aside><nav><button data-i="edit" class="on">내용</button><button data-i="style">스타일</button><button data-i="music">음악</button></nav>
+<div class="box"><label>영상 구성</label><div class="tabs" id="mode"><button class="on">엔딩 크레딧</button><button>문구만</button></div>
+<div id="group"><label for="school">첫 장면 제목</label><input id="school" maxlength="65" value="우리들의 빛나는 순간" placeholder="예) 우리의 졸업식"><input aria-label="학교명과 학급명" id="sub" maxlength="55" value="우리초등학교 6학년 1반" placeholder="학교명 · 학급명 · 날짜 (선택)"><div class="timing"><label for="introSec">첫 장면 시간</label><input id="introSec" type="number" min="1" max="600" step="1" value="4"><span>초</span></div>
+<div class="row label">졸업생 명단 <span class="tag" id="count"></span><button class="push text" id="sort">가나다순</button><button class="text" id="clear">지우기</button></div>
+<textarea id="names" aria-label="졸업생 명단" rows="5" placeholder="엑셀에서 이름을 복사해 붙여 넣으세요.">김가온 김다온 김서준 박나래
+박시우 서하늘 윤소율 이로운
+이하진 임하람 정유진 최지호
+한가람 한여름 홍다솜 강하준
+김별 노하늘 문예린 박해솔
+송찬 유나리 이솔 최지안</textarea>
+<small>인원 제한 없이 공백·쉼표·줄바꿈으로 구분해요.<br>여러 반은 명단 앞에 [1반], [2반]을 적어 주세요.</small><small id="alert"></small><div class="timing"><label for="rollSec">명단 전체 시간</label><button id="autoRoll" class="text">자동</button><input id="rollSec" type="number" min="1" max="3600" step="1" value=""><span>초</span></div>
+<div class="row label"><label for="includeLetter" style="margin:0"><input type="checkbox" checked id="includeLetter"> 선생님의 편지</label><button class="text push" id="showLetter">편지부터 재생 ›</button></div>
+<div id="letterEditor"><div class="row"><select id="examples" aria-label="편지 예시"><option value="">편지 예시 고르기</option><option>초등학교 · 매일의 인사</option><option>유치원 · 일곱 살의 기억</option><option>어린이집 · 작은 손</option><option>응원 · 너의 속도로</option></select>
+</div><div class="timing"><label for="seconds">편지 한 장당 시간</label><input id="seconds" type="number" min="1" max="600" step="1" value="7"><span>초</span></div>
+<textarea rows="6" id="letter" aria-label="선생님의 편지 내용" placeholder="아이들에게 전하고 싶은 말을 적어 주세요.">아침마다 문을 열고 들어오며
+“선생님!” 하고 부르던 너희 목소리.
+
+이제 그 소리가 참 많이 그리울 거야.
+선생님의 하루를 웃음으로 채워 줘서 고마워.</textarea>
+<div class="row"><small>빈 줄마다 다음 장으로 넘어가요.</small><small class="push" id="letterCount"></small></div></div>
+</div>
+<div class="row label">엔딩 문구<button class="text push" id="jump">미리보기 ›</button></div><textarea id="msg" aria-label="마지막 문구" rows="2" maxlength="200">여러분의 졸업을
+축하합니다</textarea>
+<small>줄바꿈은 엔터로, 장면 전환은 빈 줄로 구분해요.</small><div class="timing"><label for="hold">엔딩 한 장당 시간</label><input id="hold" type="number" min="1" max="600" step="1" value="8"><span>초</span></div>
+</div>
+<div class="box" hidden><label>이름 연출</label><select id="effect"><option>영화처럼 위로 흐르기</option><option>한 장씩 넘기기</option></select>
+<div class="row label">장면별 글꼴<button id="fontAll" class="text push">전체에 적용</button></div>
+<div class="tabs" id="fontStages"><button>제목</button><button>명단</button><button>편지</button><button>마무리</button></div>
+<div class="row label" style="margin-top:14px">학교안심 폰트<a class="push muted" href="fonts/OFL.txt" target="_blank" rel="noopener">OFL</a></div>
+<div id="samples"></div><small id="fontNotice" role="status"></small>
+<select id="font" hidden><option>단정한 명조</option><option>또렷한 고딕</option><option>굵은 고딕</option></select>
+<label>제목과 엔딩 글자 크기</label><input type="range" min="65" max="145" value="100" id="scale"><label>한 줄에 표시할 인원</label><select id="columns"><option value="0">화면에 맞게</option><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select><label>글자 색</label><select id="ink"><option value="#fffaf1">아이보리</option><option value="#ffffff">흰색</option><option value="#ffe3a5">샴페인 골드</option></select>
+<label>배경 어둡기</label><input type="range" id="dim" min="0" max="80" value="26">
+<label>움직이는 효과</label><select id="fx"><option>배경에 맞게</option><option>눈송이</option><option>꽃잎</option><option>별빛</option><option>없음</option></select>
+<input hidden id="speed" value="1"></div>
+<div class="box" hidden><div class="row"><label for="music" style="margin:0">배경음악</label><span class="tag push">전체 10곡</span></div>
+<select id="music" style="margin-top:12px">
+<option>노을이 머문 교실 · 피아노</option>
+<option>무음</option><option disabled hidden>직접 불러온 음악</option>
+<option>별을 담은 보물상자 · 오르골</option>
+<option>햇살 가득 우리 반 · 우쿨렐레</option>
+<option>마지막 인사 · 피아노와 첼로</option>
+<option disabled hidden>무음</option>
+<option disabled hidden>무음</option>
+<option disabled hidden>무음</option>
+<option>우리의 빛나는 내일 · 오케스트라</option>
+<option>꼬마들의 발걸음 · 경쾌하게</option>
+<option>나란히 걷는 하굣길 · 기타</option>
+<option>별이 잠든 밤 · 몽환적으로</option>
+<option>새로운 출발선 · 팝 밴드</option>
+<option>다시 봄이 오면 · 피아노 왈츠</option>
+</select><div id="browseMusic" class="row"><button id="prevTrack" class="text">‹ 이전 곡</button><small id="songInfo"></small><button id="nextTrack" class="text">다음 곡 ›</button></div><audio controls preload="none" id="audition"></audio>
+<div id="startBox"><div class="row"><button class="text" id="capture">현재 위치를 시작점으로</button><button class="text push" id="zero">처음부터</button></div><small id="offsetLabel"></small></div>
+<label class="file" data-i="music">내 음악 불러오기<input id="song" hidden type="file" accept="audio/*"></label><label>음량</label><input id="vol" type="range" value="65"><small>영상 길이에 맞춰 음악이 반복되고 마지막에 천천히 작아져요. 사용 권한이 있는 음악을 선택해 주세요.</small></div>
+<div class="foot row" data-i="lock">입력 내용은 이 탭에서만 임시 저장돼요. 사진·영상·음악 파일은 다시 선택해 주세요.</div></aside>
+<section><div class="row top"><h2>영상 미리보기</h2><span id="size" class="muted"></span><select class="push" id="ratio" aria-label="영상 비율"><option>가로 16:9</option><option>세로 9:16</option></select></div>
+<div class="screen" id="screen"><canvas id="c" width="1920" height="1080"></canvas></div>
+<div class="controls"><button id="rewind" data-i="rewind" aria-label="처음으로"></button><button id="play" aria-label="재생"></button><span id="time"></span><input type="range" min="0" value="0" step=".01" id="seek" aria-label="재생 위치"><span id="total"></span><button id="mute" aria-label="음소거"></button><button id="full" data-i="full" aria-label="전체 화면"></button></div>
+<div id="scenes"></div><div class="row sep"><h2>장면별 배경</h2><button class="push text" id="still" data-i="photo">현재 장면 저장</button></div>
+<div class="row target"><div class="tabs" id="parts"><button>제목</button><button>명단</button><button>편지</button><button>마무리</button></div><button class="text" id="same">전체에 적용</button></div><div id="filters"><button class="on">전체</button><button>유치원 · 어린이집</button><button>아련한 추억</button><button>학교 · 풍경</button><button>내 파일</button></div><div class="themes" id="themes"><button class="on"><i style="background-image:url(spring.png)"></i>벚꽃 운동장</button><button><i style="background-image:url(class.webp)"></i>겨울 교실</button><button><i style="background-image:url(night.png)"></i>별빛 언덕</button><button><i style="background-image:url(hall.png)"></i>가을 복도</button><button><i style="background:linear-gradient(135deg,#17171a,#040407)"></i>영화관</button><button><i style="background:radial-gradient(ellipse at bottom,#bd7f46,#291824)"></i>골드 보케</button></div>
+<label class="file" id="addMedia" data-i="plus">내 사진 · 영상 추가<input type="file" id="pic" accept="image/*,video/*" multiple hidden></label>
+<small>배경 영상은 소리 없이 반복됩니다. 영상의 음악은 음악 탭에서 설정하세요.</small><small id="status" role="status"></small></section></main>
+<dialog id="dlg"><h2 id="heading">영상 저장</h2><p id="detail"></p><progress id="bar" value="0" max="1"></progress><p><a id="link" class="primary" hidden>영상 다운로드</a></p><button id="close">닫기</button></dialog>
+<script src="app.js"></script></html>
