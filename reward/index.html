@@ -64,6 +64,13 @@ header{padding-block:14px}footer{padding-block:15px 22px}#play{padding-bottom:20
 .bulbs{color:#fff59f;font-size:clamp(20px,3vw,38px);text-shadow:0 0 14px gold}.windows{display:flex;gap:6px;margin:16px auto 24px;padding:9px;border-radius:18px;background:#49142d}
 .windows>div{overflow:hidden;width:min(22vw,135px);height:min(28vw,161px);border-radius:10px;background:linear-gradient(#caad9a,#fffbee 24% 76%,#caad9a)}
 .windows>div>div,.windows b{height:100%}.windows b{display:grid;place-items:center;font:bold min(15vw,92px) sans-serif}.lit{box-shadow:inset 0 0 20px gold,0 0 12px gold}
+.box,.machine{position:relative}.key,.loot,.hammer{position:absolute;pointer-events:none;z-index:6}.key{left:48%;top:33%;width:54%;filter:drop-shadow(0 4px 3px #6d3309)}.loot{left:29%;width:42%;top:28%}.box .loot svg,.box .key svg{animation:none}
+.hammer{right:1%;top:-4%;width:46%;transform-origin:90% 90%;rotate:45deg}.machine .hammer svg{width:100%;height:auto}
+#disc:after{display:none}.pointer{position:absolute;left:50%;top:-32px;translate:-50%;font-size:46px;transform-origin:50% 29%;text-shadow:0 3px 4px #201436}
+.note{position:fixed;z-index:60;top:50%;left:50%;translate:-50% -50%;width:min(74vw,340px);font:bold 32px system-ui;text-align:center;color:#8c3620;filter:drop-shadow(0 12px 22px #13092999);pointer-events:none}
+.note div{padding:20px;background:#fff0bd;border-bottom:2px dashed #bf8540;transform-origin:top}
+.note div+div{background:#ffdf85;animation:unfold .32s .51s both}.note div:last-child{animation-delay:.81s;background:#fff2ce}
+@keyframes unfold{from{transform:perspective(500px) rotateX(-100deg);opacity:0}to{transform:rotateX(0);opacity:1}}
 </style>
 <header><b id="logo">행운의 보물섬 <small>by 상권쌤</small></b><button id="audio" aria-label="효과음"></button><button id="full" aria-label="전체 화면"></button><button id="settings">보상 설정</button></header>
 <main id="world" class="home"><div id="sky"></div><svg id="land" viewBox="0 0 1440 550" preserveAspectRatio="none"></svg><button id="back">‹　처음으로</button><nav></nav><h1>우리 반 <span>보상 시스템</span></h1><div id="hint">보상을 받을 방법을 선택하세요!</div><section id="play" class="menu"><button class="tile" style="--t: #b95061;"><svg viewBox="0 0 300 265"><defs>
@@ -192,14 +199,85 @@ function render(){
  for(let i=0;i<[3,100,0,5,5][mode];i++){
  let btn=document.createElement('button');btn.className=['box','','','card','ball'][mode];btn.setAttribute('aria-label',(i+1)+'번 '+modes[mode])
  btn.innerHTML=[mode===0?chest(i)+'<span>'+(i+1)+'번</span>':'',i+1,'','✦<small>'+(i+1)+'</small>',i+1][mode]
- btn.style.setProperty('--c',colors[i]);btn.disabled=mode===1&&used.includes(i);btn.onclick=()=>draw(btn,i);play.append(btn)
+ btn.style.setProperty('--c',colors[i]);btn.disabled=mode===1&&used.includes(i);btn.onclick=()=>draw(btn,i);play.append(btn);debut(btn,i)
  }}
+function debut(b,i){
+ if(mode===3){
+ let x=(2-i)*b.offsetWidth*1.07
+ b.style.rotate=(i-2)*7+'deg';b.style.translate='0 '+Math.abs(i-2)*9+'px'
+ b.animate([{transform:'translateX('+x+'px) rotate(-14deg)'},{transform:'translateX('+(x+(i%2?45:-45))+'px) rotate(13deg)'},{transform:'translateX('+x+'px)'},{transform:'none'}],{duration:870+i*45,easing:'ease-in-out'})
+ }
+ if(mode===4){
+ let a=b.animate([{translate:'0 46px',rotate:'-5deg'},{translate:'0 -47px',rotate:'6deg'}],{duration:2200+i*260,direction:'alternate',iterations:Infinity})
+ a.currentTime=i*570;b.onpointerdown=()=>a.pause();b.onpointercancel=b.onpointerleave=()=>{if(!busy)a.play()}
+ }
+}
+function pieces(b,color,sharp=false){
+ let p=b.getBoundingClientRect()
+ for(let j=0;j<43;j++){
+ let e=document.createElement('i'),angle=Math.random()*6.28,r=55+rand(145)
+ e.style.cssText='position:fixed;pointer-events:none;z-index:50;width:15px;height:19px;background:'+(j%3?color:'#fff39b')+';left:'+(p.left+p.width/2)+'px;top:'+(p.top+p.height*.42)+'px;clip-path:'+(sharp?'polygon(4% 15%,100% 0,65% 100%)':'polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%)')
+ document.body.append(e)
+ let xy=t=>'translate('+Math.cos(angle)*r*t+'px,'+(Math.sin(angle)*r*t+160*t*t)+'px) rotate('+t*470+'deg)'
+ e.animate([{transform:xy(0)},{transform:xy(.55)},{transform:xy(1),opacity:0}],650+rand(310)).onfinish=()=>e.remove()
+ }
+}
+function spinWheel(k){
+ let a=weights(),total=sum(a),distance=2160-360*(sum(a.slice(0,k))+a[k]/2)/total
+ let w=id('wheel'),pin=document.createElement('div');pin.textContent='▼';pin.className='pointer';id('disc').append(pin)
+ w.style.transition='none'
+ let edges=a.map((_,j)=>360*(1-sum(a.slice(0,j))/total)%360),ticks=[]
+ for(let lap=0;lap<6;lap++)for(let edge of new Set(edges)){let d=lap*360+edge;if(d>0&&d<=distance)ticks.push(d)}
+ ticks.sort((a,b)=>a-b)
+ let start=performance.now(),last=-100
+ function frame(t){
+ let v=Math.min(1,Math.max(0,(t-start)/3560)),d=distance*(1-(1-v)**3)
+ w.style.transform='rotate('+d+'deg)'
+ while(ticks.length&&ticks[0]<=d){ticks.shift();if(t-last>58){last=t;sound(850,.07,0,'triangle',300);pin.animate([{rotate:'-26deg'},{rotate:'7deg'},{rotate:'0deg'}],115)}}
+ if(v<1&&w.isConnected)requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+}
+function hit(b){
+ let hammer=b.querySelector('.hammer')
+ hammer.animate([{rotate:'45deg'},{rotate:'-18deg',offset:.48},{rotate:'45deg'}],340)
+ sound(350,.2,.14,'triangle',65)
+ let n=++hits
+ setTimeout(()=>{if(!b.isConnected)return;b.querySelector('.crack').style.strokeDasharray=n*109+' 500';b.querySelector('svg').animate([{translate:'-7px'},{translate:'6px'},{translate:'0'}],170)},150)
+ if(n<3){b.querySelector('span').textContent='남은 횟수 '+(3-n)+'번';return}
+ draw(b,0)
+}
+function reveal(b,i){
+ if(mode===0){
+ let key=document.createElement('div');key.className='key';key.innerHTML='<svg viewBox="0 0 112 58"><path d="M41 29H106M96 29V47M79 29V41" stroke="#ffcf35" stroke-width="12"/><circle cx="26" cy="29" r="19" stroke="#fff69e" stroke-width="10" fill="#ffab24"/></svg>';b.append(key)
+ key.animate([{transform:'translate(65%,-170%) rotate(-48deg)',opacity:0},{transform:'translate(-85%,0)',opacity:1,offset:.52},{transform:'translate(-85%,0) rotateX(175deg)',offset:.85},{transform:'translate(-85%,0) scale(.2)',opacity:0}],{duration:990,fill:'forwards'})
+ sound(650,.15,.7);sound(1050,.21,.86)
+ setTimeout(()=>{b.classList.add('open');pieces(b,'#ffcc39');let c=document.createElement('div');c.innerHTML=crown;c.className='loot';b.append(c);c.animate([{transform:'translateY(25%) scale(.1)'},{transform:'translateY(-84%) scale(1.2)'},{transform:'translateY(-64%)'}],{duration:750,fill:'forwards'});sound(240,.6,0,'triangle',1150)},940);return 1850
+ }
+ if(mode===1){
+ let p=b.getBoundingClientRect(),note=document.createElement('div');note.className='note'
+ note.innerHTML='<div>'+ (i+1)+'번</div><div>★</div><div>당첨!</div>';document.body.append(note)
+ note.animate([{transform:'translate('+ (p.left+p.width/2-innerWidth/2)+'px,'+(p.top+p.height/2-innerHeight/2)+'px) scale(.2) rotate(16deg)'},{transform:'rotate(-7deg)'},{transform:'rotate(0)'}],650)
+ sound(190,.18,0,'sawtooth',610);sound(690,.14,.56,'triangle',180);sound(890,.18,.81,'triangle',210)
+ setTimeout(()=>{pieces(note,'#ffba41');note.remove()},1490);return 1530
+ }
+ if(mode===3){
+ b.style.zIndex=5;b.animate([{transform:'perspective(600px) rotateY(0)'},{transform:'perspective(600px) rotateY(90deg) scale(1.25)'},{transform:'perspective(600px) rotateY(0) scale(1.23)'}],{duration:970,fill:'forwards'})
+ sound(180,.5,0,'triangle',990)
+ setTimeout(()=>{b.style.background='linear-gradient(#fff5c0,#ffa322)';b.innerHTML=crown;b.firstChild.style.width='85%';b.firstChild.style.height='auto';pieces(b,'#bc8aff')},484);return 1390
+ }
+ if(mode===4){
+ b.getAnimations().forEach(a=>a.pause());b.animate([{scale:1},{scale:1.32},{scale:1.18},{scale:1.48}],590)
+ sound(320,.55,0,'sine',1220)
+ setTimeout(()=>{pieces(b,colors[i],true);b.style.visibility='hidden';sound(930,.16,0,'sawtooth',38)},570);return 1220
+ }
+ setTimeout(()=>{pieces(b,'#ffb118',true);b.querySelector('svg').style.visibility='hidden';b.querySelector('.hammer').hidden=true;b.querySelector('span').textContent='황금알이 열렸어요!';sound(690,.29,0,'triangle',80)},320);return 1120
+}
+
 function draw(btn,i){
  if(busy)return;stopFx();busy=true;document.querySelectorAll('header button,#back,nav button,footer button,#play button').forEach(x=>x.disabled=true)
  let k=pick(),r=pool[k],ms=mode===2?3800:1650
- if([5,7,8].includes(mode))ms=runGame(btn);else if(mode===2){let a=weights();id('wheel').style.transform='rotate('+(2160-360*(sum(a.slice(0,k))+a[k]/2)/sum(a))+'deg)';for(let j=0;j<32;j++)sound(850,.07,3.5*(j/32)**1.75,'triangle',300)}
- else{btn.classList.add('picked');for(let j=0;j<10;j++)sound(110+j*52,.16,j*.105,'triangle',65+j*16)
- setTimeout(()=>{btn.classList.remove('picked');btn.classList.add('open');if(mode===0||mode===4||mode===1){let rect=btn.getBoundingClientRect();for(let j=0;j<37;j++){let p=document.createElement('i');p.style.cssText='position:fixed;pointer-events:none;z-index:9;color:#fff699;font-size:24px;text-shadow:0 0 14px gold;left:'+(rect.left+rect.width/2)+'px;top:'+(rect.top+rect.height*.4)+'px';p.textContent=j%3?'✦':'●';document.body.append(p);p.animate([{transform:'scale(0)'},{transform:'translate('+(rand(360)-180)+'px,-'+(rand(230)+20)+'px) rotate(270deg)',opacity:0}],{duration:650+rand(300),easing:'ease-out'}).onfinish=()=>p.remove()}}sound(mode===4?900:170,.32,0,'sawtooth',mode===4?35:1180)},1070)}
+ if([5,7,8].includes(mode))ms=runGame(btn);else if(mode===2)spinWheel(k);else ms=reveal(btn,i)
  setTimeout(()=>{
  if(mode===1)used.push(i)
  let rule=rules[k];if(rule.max)rule.left--;win.dataset.grade=rule.g;past.unshift('['+grades[rule.g]+'] '+modes[mode]+(mode>=5||mode===2?'':' '+(i+1)+'번')+' · '+r);save()
@@ -338,11 +416,7 @@ function runGame(btn){
 function extra(){
  if(mode!==6)return newGame()
  hits=0;play.innerHTML='<button class="machine">'+extraArt(mode)+'<span class="gold">'+['손잡이 돌리기','황금알 깨기 · 3번','낚싯대 당기기','별 맞추기'][mode-5]+'</span></button>'
- let b=$('.machine');b.onclick=()=>{
- if(mode===6&&++hits<3){sound(310,.18,0,'triangle',80);$('.crack').style.strokeDasharray=(hits*100)+' 500';$('.machine span').textContent='남은 횟수 '+(3-hits)+'번';b.animate([{rotate:'-6deg'},{rotate:'6deg'},{rotate:'0deg'}],250);return}
- if(mode===8){let reels=[...document.querySelectorAll('.reel')];reels.forEach((e,j)=>{let t=setInterval(()=>e.textContent='◆★♥●'[rand(4)],75);setTimeout(()=>{clearInterval(t);e.textContent='★';sound(510+j*200)},580+340*j)})}
- draw(b,0)
- }
+ let b=$('.machine');b.insertAdjacentHTML('beforeend','<div class="hammer"><svg viewBox="0 0 110 110"><path d="M26 26L98 98" stroke="#e79539" stroke-width="15" stroke-linecap="round"/><rect x="0" y="9" width="70" height="36" rx="7" transform="rotate(-45 35 27)" fill="#a3cbef" stroke="#f8ffff" stroke-width="5"/></svg></div>');b.onclick=()=>hit(b)
 }
 id('record').onclick=()=>{let list=id('history');list.textContent=past.length?'':'아직 뽑은 보상이 없어요.';for(let r of past){let li=document.createElement('li');li.textContent=r;list.append(li)}id('log').showModal()}
 id('reset').onclick=()=>id('clear').showModal();id('no').onclick=()=>id('clear').close();id('yes').onclick=()=>{past=[];used=[];rules.forEach(x=>x.left=x.max);save();render();id('clear').close()}
