@@ -32,12 +32,34 @@ header{padding-block:14px}footer{padding-block:15px 22px}#play{padding-bottom:20
 .tile:hover svg{transform:scale(1.08) rotate(-4deg)}
 @media(max-width:850px){#play.menu{grid-template-columns:repeat(6,1fr);gap:16px 10px;width:min(94%,660px);padding:15px 0 23px}.tile{grid-column:span 2;border-radius:18px}.tile:nth-child(4){grid-column:2/span 2}#world.home h1{margin-top:32px}}
 @media(max-width:540px){#play.menu{grid-template-columns:1fr 1fr;width:90%;gap:14px}.tile,.tile:nth-child(4){grid-column:auto;padding:6% 2%}.tile svg{width:76%}.tile strong{margin:0 0 2%}.tile:last-child{grid-column:span 2;display:grid;grid-template-columns:45% 55%;align-items:center;padding:2%}.tile:last-child svg{grid-row:span 2;width:68%;margin:auto}.tile:last-child strong{align-self:end}.tile:last-child small{align-self:start}.home #hint{margin-bottom:4px}#world.home h1{font-size:10vw;margin-top:23px}.home footer{padding-top:5px}}
+#play.menu{grid-template-columns:repeat(3,1fr);width:min(94%,1110px);gap:18px;padding:14px 0 24px}
+#world.home h1{margin:3vh auto 0;font-size:clamp(36px,4.1vw,64px)}
+.menu .tile,.menu .tile:last-child{grid-column:auto;display:grid;grid-template-columns:43% 57%;padding:5% 3%;border-radius:21px;text-align:left;align-items:center}
+.menu .tile svg,.menu .tile:last-child svg{grid-row:span 2;width:92%}
+.menu .tile strong,.menu .tile small{margin:0;align-self:end}
+.menu .tile small{align-self:start;margin-top:6px}
+#world nav{flex-wrap:wrap;width:fit-content;max-width:97%}nav button{padding:8px 12px}nav svg{display:none}
+#config{width:min(96vw,610px);padding:18px}#rows{max-height:46vh;overflow:auto}
+.entry{display:grid;grid-template-columns:1fr 19% 14% 14% 7%;gap:1%;align-items:center;margin:9px 0;font-size:14px}
+.entry>*{min-width:0}.entry input,.entry select{background:#151132;color:white;border:1px solid #7667a1;border-radius:8px;padding:9px 4px;font:inherit;width:100%}
+.entry button{font-size:22px;color:#ff9baf;padding:0}.entry small{grid-column:1/-1;color:#ffdb73;margin:3px}
+.machine svg{width:min(76vw,42vh,420px);height:auto;display:block;overflow:visible;filter:drop-shadow(0 6px 14px #18062888)}.machine span{display:inline-block;margin-top:18px}
+.crack{stroke-dasharray:0 500}.picked .crack,.open .crack{stroke-dasharray:none!important}
+.picked .caps{animation:bounce .18s alternate infinite}.drop{opacity:0}.open .drop{opacity:1;transform:translateY(34px);transition:.25s}.open .fish{transform:translateY(-92px);transition:.4s}.picked .fish{animation:bounce .3s infinite alternate}
+@keyframes bounce{to{translate:0 -19px}}
+#win[data-grade="0"]:before{background:radial-gradient(#5476fd99,transparent 60%)}
+#win[data-grade="1"]:before{background:repeating-conic-gradient(#65faff88 0 7deg,transparent 9deg 19deg)}
+#win[data-grade="1"] h2{color:#75fcff}
+#win[data-grade="2"]:before{background:repeating-conic-gradient(#ffbb0088 0 9deg,transparent 10deg 19deg);animation-duration:10s}
+#win[data-grade="2"] article{filter:drop-shadow(0 0 22px #ff9800)}
+#win[data-grade="2"] #crown:before,#win[data-grade="2"] #crown:after{content:'ϟ';font:bold 90px serif;color:#fff89f}
+@media(max-width:760px){#play.menu{gap:12px 8px}.menu .tile,.menu .tile:last-child{display:block;padding:10px 1px;text-align:center;border-radius:14px}.menu .tile svg,.menu .tile:last-child svg{width:82%;display:block;margin:auto}.menu .tile strong{font-size:clamp(14px,3.8vw,21px)}.menu .tile small{display:none}.menu .tile:nth-child(2) small{display:block;font-size:10px}.entry{font-size:12px}#config{padding:11px}#config p{font-size:13px}#world nav button{padding:7px;font-size:12px}}
 </style>
 <header><b id="logo">행운의 보물섬 <small>by 상권쌤</small></b><button id="audio" aria-label="효과음"></button><button id="full" aria-label="전체 화면"></button><button id="settings">보상 설정</button></header>
 <main id="world"><div id="sky"></div><svg id="land" viewBox="0 0 1440 550" preserveAspectRatio="none"></svg><button id="back">‹　처음으로</button><nav></nav><h1></h1><div id="hint"></div><section id="play"></section><footer><button id="record">뽑기 기록 <b></b></button><button id="reset">새로 시작</button></footer></main>
-<dialog id="config"><h2>보상 설정</h2><p>한 줄에 하나씩 입력하세요. 같은 보상을 여러 줄에 쓰면 뽑힐 확률이 높아져요.</p><textarea rows="8" aria-label="보상 목록"></textarea><p>모든 뽑기에 적용되며 이 브라우저에 저장돼요. 매번 다시 추첨하므로 같은 보상이 나올 수 있어요.</p><div class="row"><button class="soft" id="cancel">취소</button><button class="gold" id="save">저장하기</button></div></dialog>
+<dialog id="config"><h2>보상 설정</h2><p>비중이 높으면 더 자주 나와요. 수량은 0이면 무제한입니다. 수량을 수정하면 해당 보상의 남은 개수가 새로 설정돼요.</p><div class="entry"><b>보상 이름</b><b>등급</b><b>비중</b><b>수량</b></div><div id="rows"></div><div class="row"><button class="soft" id="plus">＋ 추가</button><button class="soft" id="cancel">취소</button><button class="gold" id="save">저장하기</button></div></dialog>
 <dialog id="log"><h2>뽑기 기록</h2><ol id="history"></ol><form method="dialog" class="row"><button class="soft">닫기</button></form></dialog>
-<dialog id="clear"><h2>새로 시작할까요?</h2><p>뽑기 기록과 100칸 뽑기판을 초기화합니다. 설정한 보상은 그대로 남아요.</p><div class="row"><button class="soft" id="no">취소</button><button class="gold" id="yes">새로 시작</button></div></dialog>
+<dialog id="clear"><h2>새로 시작할까요?</h2><p>뽑기 기록과 100칸 뽑기판을 초기화합니다. 설정한 보상은 그대로 남고 수량은 처음 설정한 값으로 돌아가요.</p><div class="row"><button class="soft" id="no">취소</button><button class="gold" id="yes">새로 시작</button></div></dialog>
 <dialog id="win"><article><div id="crown"></div><h2>축하합니다!</h2><div id="prize"></div><button class="gold" id="again">한 번 더 뽑기</button></article><canvas></canvas></dialog>
 <script>
 const $=s=>document.querySelector(s),id=s=>document.getElementById(s),play=id('play'),win=id('win'),config=id('config'),rand=n=>Math.floor(Math.random()*n)
@@ -46,10 +68,10 @@ const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const crown='<svg viewBox="0 0 100 83" width="120"><path d="M15 64L7 17 32 36 50 8 68 36 93 17 85 64Z" fill="#ffbc27" stroke="#ffe891" stroke-width="5" stroke-linejoin="round"/><path fill="#ff586a" d="M50 29L61 44 50 58 39 44Z"/><path d="M17 73H83" stroke="#ffe891" stroke-width="9" stroke-linecap="round"/></svg>'
 id('logo').insertAdjacentHTML('afterbegin',crown);id('crown').innerHTML=crown
 for(const [k,i] of [['full',7],['settings',8],['record',9],['reset',10]])id(k).insertAdjacentHTML('afterbegin',icon(i))
-const modes=['보물상자','100칸 뽑기','룰렛','행운 카드','풍선 터치'],colors=['#ff5778','#7450ea','#0cbca9','#e89225','#488ff9','#db4fae']
+const modes=['보물상자','100칸 뽑기','룰렛','행운 카드','풍선 터치','캡슐 뽑기','황금알 깨기','보물 낚시','행운 슬롯'],colors=['#ff5778','#7450ea','#0cbca9','#e89225','#488ff9','#db4fae']
 let mode=-1,busy=false,ac,muted=false,used=[],past=[],pool=['자유 시간 5분','원하는 자리 하루 이용권','칭찬 스티커 2장','오늘의 놀이 선택권','선생님과 보드게임','숙제 한 번 쉬기']
-try{let s=JSON.parse(localStorage.treasureClass1);({pool,used,past,muted}=s)}catch{}
-function save(){try{localStorage.treasureClass1=JSON.stringify({pool,used,past,muted})}catch{}} 
+let fresh=true,savedRules;try{let s=JSON.parse(localStorage.treasureClass1);savedRules=s.rules;fresh=false;({pool,used,past,muted}=s)}catch{}
+function save(){try{localStorage.treasureClass1=JSON.stringify({pool,used,past,muted,rules})}catch{}} 
 function sound(f,d=.12,delay=0,type='sine',end=f){if(muted)return;try{ac??=new AudioContext();ac.resume();let t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.115,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
 function volume(){id('audio').innerHTML=icon(muted?6:5);id('audio').title=muted?'효과음 켜기':'효과음 끄기'}
 volume();id('audio').onclick=()=>{muted=!muted;volume();save();sound(790)}
@@ -84,7 +106,7 @@ ${[66,234].map(x=>[155,202].map(y=>`<circle cx="${x}" cy="${y}" r="5" fill="#fff
 <path fill="#ffffdb" d="M62 26Q64 51 86 53Q64 55 62 81Q60 55 38 53Q60 51 62 26M252 155Q255 172 269 173Q254 175 252 192Q250 175 235 173Q250 172 252 155M243 20L247 31 258 34 247 37 243 49 239 37 228 34 239 31Z"/></svg>`}
 modes.forEach((m,i)=>{let b=document.createElement('button');b.innerHTML=icon(i)+m;b.onclick=()=>{mode=i;sound(470,.14,0,'sine',850);render()};$('nav').append(b)})
 id('back').onclick=()=>{mode=-1;sound(540,.2,0,'sine',350);render();scrollTo(0,0)}
-function thumb(i){
+function thumb(i){if(i>=5)return extraArt(i);
  if(!i)return chest(0)
  let art=''
  if(i===1){
@@ -107,19 +129,17 @@ function render(){
  $('h1').innerHTML='행운의 <span>보물섬</span>'
  id('hint').textContent='오늘은 어떤 뽑기를 해 볼까요?'
  play.className='menu';play.replaceChildren();$('#record b').textContent=past.length
- modes.forEach((m,i)=>{let tile=document.createElement('button');tile.className='tile';tile.style.setProperty('--t',['#b95061','#b46734','#216b95','#7449be','#247e88'][i]);tile.innerHTML=thumb(i)+'<strong>'+m+'</strong><small>'+['세 상자 중 하나를 열어요','남은 쪽지 '+(100-used.length)+' / 100장','힘차게 돌려요','다섯 장 중 한 장을 뒤집어요','좋아하는 색을 터뜨려요'][i]+'</small>';tile.onclick=()=>{document.querySelectorAll('nav button')[i].click();scrollTo(0,0)};play.append(tile)})
+ modes.forEach((m,i)=>{let tile=document.createElement('button');tile.className='tile';tile.style.setProperty('--t',['#b95061','#b46734','#216b95','#7449be','#247e88','#c34a71','#ad6528','#176bb1','#b33064'][i]);tile.innerHTML=thumb(i)+'<strong>'+m+'</strong><small>'+['세 상자 중 하나를 열어요','남은 쪽지 '+(100-used.length)+' / 100장','힘차게 돌려요','다섯 장 중 한 장을 뒤집어요','좋아하는 색을 터뜨려요','손잡이를 돌려요','세 번 두드려요','물고기를 낚아요','별 세 개를 맞춰요'][i]+'</small>';tile.onclick=()=>{document.querySelectorAll('nav button')[i].click();scrollTo(0,0)};play.append(tile)})
  return
  }
 
  document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===mode))
- $('h1').innerHTML=['<span>보물상자</span>를 골라요!','<span>행운의 번호</span>를 골라요!','<span>행운의 룰렛</span>을 돌려요!','<span>행운 카드</span>를 골라요!','<span>풍선</span>을 터뜨려요!'][mode]
- id('hint').textContent=['세 개의 상자 중 하나를 눌러 보세요.',used.length===100?'모두 뽑았어요! 새로 시작을 눌러 주세요.':'남은 쪽지 '+(100-used.length)+'장 · 마음에 드는 번호를 눌러 보세요.','가운데 버튼을 눌러 보세요.','다섯 장 중 마음이 끌리는 한 장을 고르세요.','마음에 드는 색깔을 눌러 보세요.'][mode]
+ $('h1').innerHTML=['<span>보물상자</span>를 골라요!','<span>행운의 번호</span>를 골라요!','<span>행운의 룰렛</span>을 돌려요!','<span>행운 카드</span>를 골라요!','<span>풍선</span>을 터뜨려요!',...modes.slice(5)][mode]
+ id('hint').textContent=['세 개의 상자 중 하나를 눌러 보세요.',used.length===100?'모두 뽑았어요! 새로 시작을 눌러 주세요.':'남은 쪽지 '+(100-used.length)+'장 · 마음에 드는 번호를 눌러 보세요.','가운데 버튼을 눌러 보세요.','다섯 장 중 마음이 끌리는 한 장을 고르세요.','마음에 드는 색깔을 눌러 보세요.','어떤 캡슐이 나올까요?','세 번 두드리면 보상이 나와요.','낚싯대를 당겨 보세요.','세 칸에 별이 모이면 보상 공개!'][mode]
  $('#record b').textContent=past.length;play.replaceChildren();play.className=mode===1?'grid':''
- if(mode===2){let count=pool.length<=12?pool.length:12
- play.innerHTML='<div id="disc"><div id="wheel"></div><button>돌리기</button></div>'
- let w=id('wheel');w.style.background='conic-gradient('+Array.from({length:count},(_,i)=>colors[i%6]+' '+i*360/count+'deg '+(i+1)*360/count+'deg').join(',')+')'
- for(let i=0;i<count;i++){let t=document.createElement('b');t.style.transform='rotate('+(i+.5)*360/count+'deg)';t.textContent=pool.length<=12?Array.from(pool[i]).slice(0,count>7?4:7).join('')+(pool[i].length>(count>7?4:7)?'…':''):'★';t.style.fontSize=count>7?'12px':'15px';w.append(t)}
- $('#disc button').onclick=e=>draw(e.currentTarget,0);return}
+ if(!sum(weights())){play.textContent='보상이 모두 소진됐어요. 보상 설정에서 수량을 추가해 주세요.';return}
+ if(mode>=5)return extra()
+ if(mode===2)return wheelView()
  for(let i=0;i<[3,100,0,5,5][mode];i++){
  let btn=document.createElement('button');btn.className=['box','','','card','ball'][mode];btn.setAttribute('aria-label',(i+1)+'번 '+modes[mode])
  btn.innerHTML=[mode===0?chest(i)+'<span>'+(i+1)+'번</span>':'',i+1,'','✦<small>'+(i+1)+'</small>',i+1][mode]
@@ -127,14 +147,14 @@ function render(){
  }}
 function draw(btn,i){
  if(busy)return;busy=true;document.querySelectorAll('header button,#back,nav button,footer button,#play button').forEach(x=>x.disabled=true)
- let k=rand(pool.length),r=pool[k],ms=mode===2?3800:1650
- if(mode===2){let n=Math.min(12,pool.length);id('wheel').style.transform='rotate('+(2160-360*((pool.length>12?rand(n):k)+.5)/n)+'deg)';for(let j=0;j<32;j++)sound(850,.07,3.5*(j/32)**1.75,'triangle',300)}
+ let k=pick(),r=pool[k],ms=mode===2?3800:1650
+ if(mode===2){let a=weights();id('wheel').style.transform='rotate('+(2160-360*(sum(a.slice(0,k))+a[k]/2)/sum(a))+'deg)';for(let j=0;j<32;j++)sound(850,.07,3.5*(j/32)**1.75,'triangle',300)}
  else{btn.classList.add('picked');for(let j=0;j<10;j++)sound(110+j*52,.16,j*.105,'triangle',65+j*16)
  setTimeout(()=>{btn.classList.remove('picked');btn.classList.add('open');if(mode===0||mode===4||mode===1){let rect=btn.getBoundingClientRect();for(let j=0;j<37;j++){let p=document.createElement('i');p.style.cssText='position:fixed;pointer-events:none;z-index:9;color:#fff699;font-size:24px;text-shadow:0 0 14px gold;left:'+(rect.left+rect.width/2)+'px;top:'+(rect.top+rect.height*.4)+'px';p.textContent=j%3?'✦':'●';document.body.append(p);p.animate([{transform:'scale(0)'},{transform:'translate('+(rand(360)-180)+'px,-'+(rand(230)+20)+'px) rotate(270deg)',opacity:0}],{duration:650+rand(300),easing:'ease-out'}).onfinish=()=>p.remove()}}sound(mode===4?900:170,.32,0,'sawtooth',mode===4?35:1180)},1070)}
  setTimeout(()=>{
  if(mode===1)used.push(i)
- past.unshift(modes[mode]+(mode===2?'':' '+(i+1)+'번')+' · '+r);save()
- $('#win h2').textContent=mode===1?(i+1)+'번 쪽지 당첨!':'축하합니다!';id('prize').textContent=r;id('prize').style.fontSize=r.length>18?'clamp(22px,4vw,48px)':''
+ let rule=rules[k];if(rule.max)rule.left--;win.dataset.grade=rule.g;past.unshift('['+grades[rule.g]+'] '+modes[mode]+(mode>=5||mode===2?'':' '+(i+1)+'번')+' · '+r);save()
+ $('#win h2').textContent=mode===1?(i+1)+'번 쪽지 당첨!':'축하합니다!';$('#win h2').textContent=grades[rule.g]+' · '+$('#win h2').textContent;if(rule.g)sound(450,.75,0,'sine',1700);if(rule.g===2)sound(150,1,.1,'triangle',32);id('prize').textContent=r;id('prize').style.fontSize=r.length>18?'clamp(22px,4vw,48px)':''
  win.showModal();burst();sound(165,.6,0,'triangle',45)
  for(let j=0;j<13;j++)sound(900+rand(1700),.28,j*.052,'sine',1300+rand(1300))
  },ms)
@@ -143,13 +163,64 @@ win.onclose=()=>{busy=false;document.querySelectorAll('header button,#back,nav b
 id('again').onclick=()=>win.close()
 function burst(){
  let cv=$('canvas'),ctx=cv.getContext('2d'),w=cv.width=innerWidth,h=cv.height=innerHeight,start=performance.now()
- let parts=Array.from({length:215},(_,i)=>({x:w/2,y:h*.56,vx:(Math.random()-.5)*w*1.65,vy:-(.22+Math.random()*1.36)*h,a:rand(60),size:4+rand(12),color:colors[rand(6)],coin:i%4===0}))
+ let parts=Array.from({length:95+Number(win.dataset.grade)*105},(_,i)=>({x:w/2,y:h*.56,vx:(Math.random()-.5)*w*1.65,vy:-(.22+Math.random()*1.36)*h,a:rand(60),size:4+rand(12),color:colors[rand(6)],coin:i%4===0}))
  function frame(now){let t=(now-start)/1000;ctx.clearRect(0,0,w,h);if(!win.open||t>3)return
  for(let p of parts){ctx.save();ctx.translate(p.x+p.vx*t,p.y+p.vy*t+h*.79*t*t);ctx.rotate(p.a+t*6);ctx.scale(Math.cos(t*11+p.a),1);ctx.fillStyle=p.color;if(p.coin){ctx.beginPath();ctx.arc(0,0,p.size,0,7);ctx.fillStyle='#ffaf16';ctx.fill();ctx.strokeStyle='#fff190';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#fff5b7';ctx.fillRect(-2,-p.size/2,4,p.size)}else ctx.fillRect(0,0,p.size*.64,p.size);ctx.restore()}requestAnimationFrame(frame)}requestAnimationFrame(frame)}
-id('settings').onclick=()=>{$('textarea').value=pool.join('\n');config.showModal()}
+const grades=['일반','희귀','전설']
+let rules=pool.map((_,i)=>savedRules?.[i]||{g:fresh?(i===5?2:i===3?1:0):0,w:fresh?[25,20,25,10,15,5][i]:1,max:0,left:0})
+function weights(list=rules){return list.map(x=>x.max&&!x.left?0:x.w)}
+const sum=a=>a.reduce((a,b)=>a+b,0)
+function pick(){let a=weights(),v=Math.random()*sum(a);return a.findIndex(w=>(v-=w)<0)}
+function wheelView(){
+ let a=weights(),total=sum(a),pos=0,stops=[],labels=[]
+ a.forEach((v,i)=>{if(!v)return;let arc=v/total*360;stops.push(colors[stops.length%6]+' '+pos+'deg '+(pos+arc)+'deg');if(arc>=18)labels.push([pos+arc/2,arc<40?'★':Array.from(pool[i]).slice(0,5).join('')]);pos+=arc})
+ play.innerHTML='<div id="disc"><div id="wheel"></div><button>돌리기</button></div>'
+ let w=id('wheel');w.style.background='conic-gradient('+stops.join(',')+')'
+ labels.forEach(([angle,s])=>{let b=document.createElement('b');b.style.transform='rotate('+angle+'deg)';b.textContent=s;w.append(b)})
+ $('#disc button').onclick=e=>draw(e.currentTarget,0)
+}
+let draft
+function edit(){
+ id('rows').replaceChildren()
+ draft.forEach((r,i)=>{
+ let row=document.createElement('div');row.className='entry'
+ row.innerHTML='<input aria-label="보상" maxlength="40" placeholder="보상 입력"><select aria-label="등급"><option>일반</option><option>희귀</option><option>전설</option></select><input aria-label="비중" type="number" min="1" max="999"><input aria-label="수량" type="number" min="0" max="999"><button aria-label="삭제">×</button><small></small>'
+ let [name,g,w,m,del]=row.children;name.value=r.name;g.selectedIndex=r.g;w.value=r.w;m.value=r.max
+ name.oninput=()=>r.name=name.value;g.onchange=()=>r.g=g.selectedIndex
+ w.oninput=()=>{r.w=+w.value;percent()}
+ m.oninput=()=>{r.max=r.left=+m.value;percent()}
+ del.onclick=()=>{draft.splice(i,1);edit()}
+ id('rows').append(row)
+ });percent()
+}
+function percent(){let a=weights(draft),total=sum(a);document.querySelectorAll('.entry small').forEach((s,i)=>{let r=draft[i];s.textContent=(total?(a[i]*100/total).toFixed(1):0)+'% · '+(r.max?'남은 수량 '+r.left+'개':'무제한')})}
+id('settings').onclick=()=>{draft=rules.map((r,i)=>({...r,name:pool[i]}));edit();config.showModal()}
+id('plus').onclick=()=>{draft.push({name:'',w:1,g:0,max:0,left:0});edit();$('.entry:last-child input').focus()}
 id('cancel').onclick=()=>config.close()
-id('save').onclick=()=>{let list=$('textarea').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!list.length||list.some(s=>[...s].length>40))return alert('보상을 한 줄 이상 입력해 주세요. 한 줄은 40자까지 가능해요.');pool=list;save();config.close();render();sound(660)}
+id('save').onclick=()=>{
+ if(!draft.length||draft.some(r=>!r.name.trim()||![r.w,r.max].every(Number.isInteger)||r.w<1||r.w>999||r.max<0||r.max>999))return alert('보상 이름, 비중(1~999), 수량(0~999)을 확인해 주세요.')
+ pool=draft.map(r=>r.name.trim());rules=draft.map(({name,...r})=>r);save();config.close();render();sound(700)
+}
+function extraArt(i){
+ let svg=[
+ '<rect x="70" y="127" width="160" height="120" rx="23" fill="#f54e73" stroke="#ffacb2" stroke-width="6"/><rect x="64" y="15" width="172" height="143" rx="58" fill="#94eeff88" stroke="#b3ffff" stroke-width="8"/>'+[0,1,2,3,4,5].map(j=>'<g class="caps" transform="translate('+(101+j%3*48)+' '+(j<3?74:122)+') rotate('+(j*43)+')"><circle r="23" fill="'+colors[j]+'"/><path d="M-23 0H23A23 23 0 0 1-23 0" fill="#fff9"/></g>').join('')+'<circle cx="116" cy="202" r="25" fill="#ffcc54"/><path d="M102 216L130 188" stroke="#a44922" stroke-width="9"/><rect x="156" y="190" width="56" height="38" rx="12" fill="#482155"/><circle class="drop" cx="184" cy="208" r="21" fill="#ffe96e"/>',
+ '<defs><radialGradient id="egg" cx=".35" cy=".24" r=".79"><stop stop-color="#fffde1"/><stop offset=".45" stop-color="#ffcd27"/><stop offset=".85" stop-color="#ef7809"/><stop offset="1" stop-color="#ffcc47"/></radialGradient></defs><path d="M150 14C62 14 2 241 150 241S238 14 150 14" fill="url(#egg)" stroke="#fff095" stroke-width="6"/><path d="M150 74L163 111 203 111 171 136 181 174 150 152 119 174 129 136 97 111 137 111Z" fill="#fff8bd"/><path class="crack" d="M133 20L161 63 133 99 169 130 126 177 161 205 139 240" fill="none" stroke="#874209" stroke-width="9"/>',
+ '<path d="M18 160Q56 134 90 160T160 160T230 160T286 160V221Q243 251 150 251T18 221Z" fill="#29bdf1"/><path d="M35 145Q200 -77 223 105" stroke="#ffcb69" stroke-width="12" fill="none"/><g class="fish"><path d="M223 96V174Q223 192 208 172" stroke="white" stroke-width="4" fill="none"/><path d="M123 180L76 146V219Z" fill="#ff824e"/><ellipse cx="166" cy="180" rx="62" ry="36" fill="#ffba35"/><circle cx="199" cy="173" r="8" fill="#291339"/></g>',
+ '<rect x="15" y="47" width="270" height="175" rx="28" fill="#ec4761" stroke="#ffcd52" stroke-width="9"/>'+[0,1,2].map(j=>'<rect x="'+(34+j*80)+'" y="81" width="72" height="104" rx="12" fill="#fff2cc"/><text class="reel" x="'+(70+j*80)+'" y="153" text-anchor="middle" font-size="60" fill="'+colors[j]+'">★</text>').join('')
+ ][i-5]
+ return '<svg viewBox="0 0 300 265" aria-hidden="true">'+svg+'</svg>'
+}
+let hits=0
+function extra(){
+ hits=0;play.innerHTML='<button class="machine">'+extraArt(mode)+'<span class="gold">'+['손잡이 돌리기','황금알 깨기 · 3번','낚싯대 당기기','별 맞추기'][mode-5]+'</span></button>'
+ let b=$('.machine');b.onclick=()=>{
+ if(mode===6&&++hits<3){sound(310,.18,0,'triangle',80);$('.crack').style.strokeDasharray=(hits*100)+' 500';$('.machine span').textContent='남은 횟수 '+(3-hits)+'번';b.animate([{rotate:'-6deg'},{rotate:'6deg'},{rotate:'0deg'}],250);return}
+ if(mode===8){let reels=[...document.querySelectorAll('.reel')];reels.forEach((e,j)=>{let t=setInterval(()=>e.textContent='◆★♥●'[rand(4)],75);setTimeout(()=>{clearInterval(t);e.textContent='★';sound(510+j*200)},580+340*j)})}
+ draw(b,0)
+ }
+}
 id('record').onclick=()=>{let list=id('history');list.textContent=past.length?'':'아직 뽑은 보상이 없어요.';for(let r of past){let li=document.createElement('li');li.textContent=r;list.append(li)}id('log').showModal()}
-id('reset').onclick=()=>id('clear').showModal();id('no').onclick=()=>id('clear').close();id('yes').onclick=()=>{past=[];used=[];save();render();id('clear').close()}
+id('reset').onclick=()=>id('clear').showModal();id('no').onclick=()=>id('clear').close();id('yes').onclick=()=>{past=[];used=[];rules.forEach(x=>x.left=x.max);save();render();id('clear').close()}
 render()
 </script></html>
+
