@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>행운의 보물섬 · 상권쌤의 보상 뽑기</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>우리 반 보상 시스템 · 상권쌤</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
 *{box-sizing:border-box}body{margin:0;background:#100f30;color:white;font:16px system-ui,sans-serif;letter-spacing:-.04em}button,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;font-weight:700;transition:.18s}button:focus-visible{outline:3px solid #fff59e}button:disabled{cursor:default}button:enabled:hover{filter:brightness(1.18);transform:translateY(-3px)}header,nav,footer,.row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}header{padding:18px 4%;background:#100e2be6;border-bottom:1px solid #ffffff19}header b{font:24px Jua,sans-serif;margin-right:auto;display:flex;align-items:center;gap:9px}header small{font:600 13px sans-serif;color:#beb9dc}button svg,header svg{vertical-align:middle;width:21px;height:21px}header b svg{width:36px;height:36px}header button,footer button,.soft{background:#ffffff0c;border:1px solid #ffffff25;padding:10px 14px;border-radius:14px}header button:last-child,.gold{background:linear-gradient(#ffe992,#ffbd35);color:#492306;box-shadow:0 3px #bd671a}
@@ -54,9 +54,9 @@ header{padding-block:14px}footer{padding-block:15px 22px}#play{padding-bottom:20
 #win[data-grade="2"] article{filter:drop-shadow(0 0 22px #ff9800)}
 #win[data-grade="2"] #crown:before,#win[data-grade="2"] #crown:after{content:'ϟ';font:bold 90px serif;color:#fff89f}
 @media(max-width:760px){#play.menu{gap:12px 8px}.menu .tile,.menu .tile:last-child{display:block;padding:10px 1px;text-align:center;border-radius:14px}.menu .tile svg,.menu .tile:last-child svg{width:82%;display:block;margin:auto}.menu .tile strong{font-size:clamp(14px,3.8vw,21px)}.menu .tile small{display:none}.menu .tile:nth-child(2) small{display:block;font-size:10px}.entry{font-size:12px}#config{padding:11px}#config p{font-size:13px}#world nav button{padding:7px;font-size:12px}}
-</style>
+@media(max-width:540px){#world.home h1{font-size:7.5vw}.home #hint{font-size:3.6vw}}</style>
 <header><b id="logo">행운의 보물섬 <small>by 상권쌤</small></b><button id="audio" aria-label="효과음"></button><button id="full" aria-label="전체 화면"></button><button id="settings">보상 설정</button></header>
-<main id="world" class="home"><div id="sky"></div><svg id="land" viewBox="0 0 1440 550" preserveAspectRatio="none"></svg><button id="back">‹　처음으로</button><nav></nav><h1>행운의 <span>보물섬</span></h1><div id="hint">원하는 뽑기를 선택하세요.</div><section id="play" class="menu"><button class="tile" style="--t: #b95061;"><svg viewBox="0 0 300 265"><defs>
+<main id="world" class="home"><div id="sky"></div><svg id="land" viewBox="0 0 1440 550" preserveAspectRatio="none"></svg><button id="back">‹　처음으로</button><nav></nav><h1>우리 반 <span>보상 시스템</span></h1><div id="hint">열심히 노력한 여러분, 보상을 받을 방법을 선택하세요!</div><section id="play" class="menu"><button class="tile" style="--t: #b95061;"><svg viewBox="0 0 300 265"><defs>
 <linearGradient id="g0" x2="0" y2="1"><stop stop-color="#fff5a8"></stop><stop offset=".34" stop-color="#ffc732"></stop><stop offset=".7" stop-color="#ff9823"></stop><stop offset="1" stop-color="#c8590e"></stop></linearGradient>
 <linearGradient id="p0" x2="0" y2="1"><stop stop-color="#ff9981"></stop><stop offset=".28" stop-color="#e73152"></stop><stop offset="1" stop-color="#831032"></stop></linearGradient>
 <radialGradient id="l0"><stop stop-color="white"></stop><stop offset=".5" stop-color="#ffdc54"></stop><stop offset="1" stop-color="#ffc340" stop-opacity="0"></stop></radialGradient></defs>
@@ -165,8 +165,8 @@ function thumb(i){if(i>=5)return extraArt(i);
 function render(){
  id('world').classList.toggle('home',mode===-1)
  if(mode===-1){
- $('h1').innerHTML='행운의 <span>보물섬</span>'
- id('hint').textContent='원하는 뽑기를 선택하세요.'
+ $('h1').innerHTML='우리 반 <span>보상 시스템</span>'
+ id('hint').textContent='열심히 노력한 여러분, 보상을 받을 방법을 선택하세요!'
  play.className='menu';play.replaceChildren();$('#record b').textContent=past.length
  modes.forEach((m,i)=>{let tile=document.createElement('button');tile.className='tile';tile.style.setProperty('--t',['#b95061','#b46734','#216b95','#7449be','#247e88','#c34a71','#ad6528','#176bb1','#b33064'][i]);tile.innerHTML=thumb(i)+'<strong>'+m+'</strong><small>'+['세 상자 중 하나를 열어요','남은 쪽지 '+(100-used.length)+' / 100장','힘차게 돌려요','다섯 장 중 한 장을 뒤집어요','좋아하는 색을 터뜨려요','손잡이를 돌려요','세 번 두드려요','물고기를 낚아요','별 세 개를 맞춰요'][i]+'</small>';tile.onclick=()=>{document.querySelectorAll('nav button')[i].click();scrollTo(0,0)};play.append(tile)})
  return
