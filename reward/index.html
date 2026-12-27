@@ -19,9 +19,22 @@ header{padding-block:14px}footer{padding-block:15px 22px}#play{padding-bottom:20
 @media(max-height:710px){#world:not(:has(.grid)) h1{margin-top:12px}nav{margin-top:12px}.box{max-width:38vh}#play:not(.grid){min-height:180px;padding-bottom:14px}}
 #win{max-height:100dvh}#win article{max-height:88dvh;overflow:auto;padding:12px}#win canvas{z-index:-1}#win:before{z-index:-2}
 .card.open{transform:rotateY(360deg) scale(1.25);transition:.5s;background:#f7aa23}
+#back{align-self:center;margin:15px auto 0;color:#fff3bd;font-size:16px;padding:7px 16px;border-radius:30px;background:#19134288}#back+nav{margin-top:8px}
+.home nav,.home #back{display:none}
+#world.home h1{margin:clamp(38px,9vh,110px) 0 8px;font-size:clamp(42px,6.3vw,94px);color:#fff6d2}
+.home h1:before,.home h1:after{content:"✦";font-size:.38em;vertical-align:middle;color:#ffe382;margin:0 .5em}
+#play.menu{gap:1.3vw;width:min(94%,1270px);margin:auto;display:grid;grid-template-columns:repeat(5,1fr);padding:26px 0 6vh}
+.tile{min-width:0;position:relative;background:radial-gradient(circle at 50% 32%,var(--t),transparent 68%),linear-gradient(#31205e,#191438);border:1px solid #ffffff47;border-radius:26px;padding:11% 3% 10%;box-shadow:0 8px 0 #140f33,0 17px 25px #0c092e66,inset 0 2px #ffffff38}
+.tile:enabled:hover,.tile:focus-visible{transform:translateY(-10px);border-color:#ffeb87;box-shadow:0 7px #99632b,0 0 30px #ffe57755}
+.tile strong{font:clamp(19px,2vw,30px) Jua,system-ui;display:block;margin:8% auto 3%;letter-spacing:-.04em}
+.tile small{display:block;color:#ded7fa;font-size:clamp(11px,1vw,15px);font-weight:500}
+.tile svg{width:100%;height:auto;filter:drop-shadow(0 7px 4px #160c3855);transition:.3s}
+.tile:hover svg{transform:scale(1.08) rotate(-4deg)}
+@media(max-width:850px){#play.menu{grid-template-columns:repeat(6,1fr);gap:16px 10px;width:min(94%,660px);padding:15px 0 23px}.tile{grid-column:span 2;border-radius:18px}.tile:nth-child(4){grid-column:2/span 2}#world.home h1{margin-top:32px}}
+@media(max-width:540px){#play.menu{grid-template-columns:1fr 1fr;width:90%;gap:14px}.tile,.tile:nth-child(4){grid-column:auto;padding:6% 2%}.tile svg{width:76%}.tile strong{margin:0 0 2%}.tile:last-child{grid-column:span 2;display:grid;grid-template-columns:45% 55%;align-items:center;padding:2%}.tile:last-child svg{grid-row:span 2;width:68%;margin:auto}.tile:last-child strong{align-self:end}.tile:last-child small{align-self:start}.home #hint{margin-bottom:4px}#world.home h1{font-size:10vw;margin-top:23px}.home footer{padding-top:5px}}
 </style>
 <header><b id="logo">행운의 보물섬 <small>by 상권쌤</small></b><button id="audio" aria-label="효과음"></button><button id="full" aria-label="전체 화면"></button><button id="settings">보상 설정</button></header>
-<main id="world"><div id="sky"></div><svg id="land" viewBox="0 0 1440 550" preserveAspectRatio="none"></svg><nav></nav><h1></h1><div id="hint"></div><section id="play"></section><footer><button id="record">뽑기 기록 <b></b></button><button id="reset">새로 시작</button></footer></main>
+<main id="world"><div id="sky"></div><svg id="land" viewBox="0 0 1440 550" preserveAspectRatio="none"></svg><button id="back">‹　처음으로</button><nav></nav><h1></h1><div id="hint"></div><section id="play"></section><footer><button id="record">뽑기 기록 <b></b></button><button id="reset">새로 시작</button></footer></main>
 <dialog id="config"><h2>보상 설정</h2><p>한 줄에 하나씩 입력하세요. 같은 보상을 여러 줄에 쓰면 뽑힐 확률이 높아져요.</p><textarea rows="8" aria-label="보상 목록"></textarea><p>모든 뽑기에 적용되며 이 브라우저에 저장돼요. 매번 다시 추첨하므로 같은 보상이 나올 수 있어요.</p><div class="row"><button class="soft" id="cancel">취소</button><button class="gold" id="save">저장하기</button></div></dialog>
 <dialog id="log"><h2>뽑기 기록</h2><ol id="history"></ol><form method="dialog" class="row"><button class="soft">닫기</button></form></dialog>
 <dialog id="clear"><h2>새로 시작할까요?</h2><p>뽑기 기록과 100칸 뽑기판을 초기화합니다. 설정한 보상은 그대로 남아요.</p><div class="row"><button class="soft" id="no">취소</button><button class="gold" id="yes">새로 시작</button></div></dialog>
@@ -34,7 +47,7 @@ const crown='<svg viewBox="0 0 100 83" width="120"><path d="M15 64L7 17 32 36 50
 id('logo').insertAdjacentHTML('afterbegin',crown);id('crown').innerHTML=crown
 for(const [k,i] of [['full',7],['settings',8],['record',9],['reset',10]])id(k).insertAdjacentHTML('afterbegin',icon(i))
 const modes=['보물상자','100칸 뽑기','룰렛','행운 카드','풍선 터치'],colors=['#ff5778','#7450ea','#0cbca9','#e89225','#488ff9','#db4fae']
-let mode=0,busy=false,ac,muted=false,used=[],past=[],pool=['자유 시간 5분','원하는 자리 하루 이용권','칭찬 스티커 2장','오늘의 놀이 선택권','선생님과 보드게임','숙제 한 번 쉬기']
+let mode=-1,busy=false,ac,muted=false,used=[],past=[],pool=['자유 시간 5분','원하는 자리 하루 이용권','칭찬 스티커 2장','오늘의 놀이 선택권','선생님과 보드게임','숙제 한 번 쉬기']
 try{let s=JSON.parse(localStorage.treasureClass1);({pool,used,past,muted}=s)}catch{}
 function save(){try{localStorage.treasureClass1=JSON.stringify({pool,used,past,muted})}catch{}} 
 function sound(f,d=.12,delay=0,type='sine',end=f){if(muted)return;try{ac??=new AudioContext();ac.resume();let t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.115,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
@@ -70,7 +83,34 @@ ${[66,234].map(x=>[155,202].map(y=>`<circle cx="${x}" cy="${y}" r="5" fill="#fff
 <ellipse class="light" cx="150" cy="112" rx="165" ry="116" fill="url(#l${i})"/>
 <path fill="#ffffdb" d="M62 26Q64 51 86 53Q64 55 62 81Q60 55 38 53Q60 51 62 26M252 155Q255 172 269 173Q254 175 252 192Q250 175 235 173Q250 172 252 155M243 20L247 31 258 34 247 37 243 49 239 37 228 34 239 31Z"/></svg>`}
 modes.forEach((m,i)=>{let b=document.createElement('button');b.innerHTML=icon(i)+m;b.onclick=()=>{mode=i;sound(470,.14,0,'sine',850);render()};$('nav').append(b)})
+id('back').onclick=()=>{mode=-1;sound(540,.2,0,'sine',350);render();scrollTo(0,0)}
+function thumb(i){
+ if(!i)return chest(0)
+ let art=''
+ if(i===1){
+ art='<rect x="42" y="30" width="216" height="207" fill="#b43a40" stroke="#ffcc55" stroke-width="10" rx="16"/>'
+ for(let n=0;n<16;n++)art+='<g transform="translate('+(56+n%4*49)+' '+(44+Math.floor(n/4)*46)+')"><rect width="41" height="38" rx="4" fill="'+(n===6?'#ffb932':'#fff1b9')+'"/><path d="M30 38L41 27V38Z" fill="#e39249"/><text x="20" y="26" fill="#773c28" text-anchor="middle" font-size="21">'+(n+1)+'</text></g>'
+ }else if(i===2){
+ art='<circle cx="150" cy="137" r="107" fill="#ffcc54"/>'
+ for(let j=0;j<10;j++)art+='<g transform="rotate('+j*36+' 150 137)"><path d="M150 137L120 45A97 97 0 0 1 180 45Z" fill="'+colors[j%6]+'"/><circle cx="150" cy="35" r="4" fill="white"/></g>'
+ art+='<circle cx="150" cy="137" r="35" fill="#ffe686"/><text x="150" y="151" text-anchor="middle" fill="#ce651b" font-size="42">★</text><path d="M130 12H170L150 60Z" fill="white"/>'
+ }else if(i===3){
+ for(let j of [-1,1,0])art+='<g transform="rotate('+j*22+' 150 220) translate('+j*27+' '+(j?15:-6)+')"><rect x="91" y="44" width="118" height="175" rx="14" fill="'+(j?'#432091':'#814ae0')+'" stroke="#ffe782" stroke-width="6"/><rect x="102" y="55" width="96" height="153" rx="8" fill="none" stroke="#ffd771" stroke-width="2"/><path d="M150 80Q154 123 191 130Q154 137 150 180Q146 137 109 130Q146 123 150 80" fill="#ffe785"/></g>'
+ }else{
+ for(let j of [-1,1,0])art+='<g transform="translate('+(150+j*72)+' '+(j?121:79)+') rotate('+j*17+')"><path d="M0 65Q-16 95 8 115T2 174" fill="none" stroke="#fff" stroke-width="3"/><ellipse rx="56" ry="69" fill="'+(j===0?'#ff527a':j<0?'#3acfff':'#ffb831')+'"/><ellipse cx="-23" cy="-37" rx="10" ry="19" fill="#fff9" transform="rotate(25)"/></g>'
+ }
+ return '<svg viewBox="0 0 300 265" aria-hidden="true">'+art+'</svg>'
+}
 function render(){
+ id('world').classList.toggle('home',mode===-1)
+ if(mode===-1){
+ $('h1').innerHTML='행운의 <span>보물섬</span>'
+ id('hint').textContent='오늘은 어떤 뽑기를 해 볼까요?'
+ play.className='menu';play.replaceChildren();$('#record b').textContent=past.length
+ modes.forEach((m,i)=>{let tile=document.createElement('button');tile.className='tile';tile.style.setProperty('--t',['#b95061','#b46734','#216b95','#7449be','#247e88'][i]);tile.innerHTML=thumb(i)+'<strong>'+m+'</strong><small>'+['세 상자 중 하나를 열어요','남은 쪽지 '+(100-used.length)+' / 100장','힘차게 돌려요','다섯 장 중 한 장을 뒤집어요','좋아하는 색을 터뜨려요'][i]+'</small>';tile.onclick=()=>{document.querySelectorAll('nav button')[i].click();scrollTo(0,0)};play.append(tile)})
+ return
+ }
+
  document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===mode))
  $('h1').innerHTML=['<span>보물상자</span>를 골라요!','<span>행운의 번호</span>를 골라요!','<span>행운의 룰렛</span>을 돌려요!','<span>행운 카드</span>를 골라요!','<span>풍선</span>을 터뜨려요!'][mode]
  id('hint').textContent=['세 개의 상자 중 하나를 눌러 보세요.',used.length===100?'모두 뽑았어요! 새로 시작을 눌러 주세요.':'남은 쪽지 '+(100-used.length)+'장 · 마음에 드는 번호를 눌러 보세요.','가운데 버튼을 눌러 보세요.','다섯 장 중 마음이 끌리는 한 장을 고르세요.','마음에 드는 색깔을 눌러 보세요.'][mode]
@@ -86,7 +126,7 @@ function render(){
  btn.style.setProperty('--c',colors[i]);btn.disabled=mode===1&&used.includes(i);btn.onclick=()=>draw(btn,i);play.append(btn)
  }}
 function draw(btn,i){
- if(busy)return;busy=true;document.querySelectorAll('header button,nav button,footer button,#play button').forEach(x=>x.disabled=true)
+ if(busy)return;busy=true;document.querySelectorAll('header button,#back,nav button,footer button,#play button').forEach(x=>x.disabled=true)
  let k=rand(pool.length),r=pool[k],ms=mode===2?3800:1650
  if(mode===2){let n=Math.min(12,pool.length);id('wheel').style.transform='rotate('+(2160-360*((pool.length>12?rand(n):k)+.5)/n)+'deg)';for(let j=0;j<32;j++)sound(850,.07,3.5*(j/32)**1.75,'triangle',300)}
  else{btn.classList.add('picked');for(let j=0;j<10;j++)sound(110+j*52,.16,j*.105,'triangle',65+j*16)
@@ -99,7 +139,7 @@ function draw(btn,i){
  for(let j=0;j<13;j++)sound(900+rand(1700),.28,j*.052,'sine',1300+rand(1300))
  },ms)
 }
-win.onclose=()=>{busy=false;document.querySelectorAll('header button,nav button,footer button').forEach(x=>x.disabled=false);render()}
+win.onclose=()=>{busy=false;document.querySelectorAll('header button,#back,nav button,footer button').forEach(x=>x.disabled=false);render()}
 id('again').onclick=()=>win.close()
 function burst(){
  let cv=$('canvas'),ctx=cv.getContext('2d'),w=cv.width=innerWidth,h=cv.height=innerHeight,start=performance.now()
